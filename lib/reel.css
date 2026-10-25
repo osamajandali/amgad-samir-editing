@@ -1,0 +1,314 @@
+/* Amjad Samir reel style — static layout. Motion lives in runtime.js.
+   Every value here reads a CSS variable that build.mjs writes from lib/theme.json. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: #000;
+}
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.clip {
+  position: absolute;
+}
+
+/* ---------- camera (talking head) ---------- */
+#cam {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#cam video {
+  position: absolute;
+  object-fit: cover;
+}
+
+/* ---------- scene backgrounds ---------- */
+/* paper look = solid brand brown + grunge texture in Darken mode (AE: solid layer + texture "Darken") */
+.scene-paper,
+.scene-card {
+  inset: 0;
+  z-index: 10;
+  background-color: var(--brown);
+  background-image: url("assets/textures/grunge.jpg");
+  background-size: cover;
+  background-blend-mode: darken;
+}
+.mm {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+}
+.mm > .clip {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.img-missing {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 420px 140px 0;
+  background: repeating-linear-gradient(45deg, #5e4f3f 0 40px, #66563f 40px 80px);
+  color: var(--cream);
+  font-family: var(--font-label);
+  text-align: center;
+}
+.img-missing b {
+  font-size: 64px;
+  direction: ltr;
+}
+.img-missing span {
+  font-size: 30px;
+  line-height: 1.5;
+  direction: ltr;
+}
+
+/* ---------- caption scrim on b-roll: a soft dark band behind the text level so white/cream words stay
+   readable on bright images (the house image style is bright and sandy) ---------- */
+.broll-scrim {
+  inset: 0;
+  z-index: 13;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 22, 14, 0) calc(var(--scene-y) - 330px),
+    rgba(30, 22, 14, var(--scrim-opacity)) var(--scene-y),
+    rgba(30, 22, 14, 0) calc(var(--scene-y) + 330px)
+  );
+}
+
+/* ---------- textures (applied over everything that is not the sheikh's face) ---------- */
+.tex-grunge {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 14;
+  mix-blend-mode: darken;
+}
+.tex-grit {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 40;
+  mix-blend-mode: screen;
+  opacity: var(--grit-opacity);
+}
+
+/* ---------- hadith / quote card ---------- */
+.card-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-box {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-r);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-dx) var(--shadow-dy) 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.card-tex {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: darken;
+  opacity: var(--card-tex-opacity);
+}
+.card-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--card-text-size) * var(--card-line-gap));
+  padding: 40px 48px;
+  font-family: var(--font-scene);
+  font-weight: var(--font-scene-weight);
+  font-size: var(--card-text-size);
+  line-height: 1.25;
+  color: var(--card-text);
+  filter: drop-shadow(3px 4px 4px rgba(0, 0, 0, 0.55)) drop-shadow(6px 8px 12px rgba(0, 0, 0, 0.3));
+}
+.card-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  direction: rtl;
+  column-gap: 0.26em;
+  width: 100%;
+}
+.card-line .w {
+  display: inline-block;
+}
+.hl {
+  position: relative;
+  display: inline-flex;
+  direction: rtl;
+  column-gap: 0.26em;
+  isolation: isolate;
+}
+/* the bar is the first child and absolutely positioned; the words after it are position:relative,
+   so they paint on top of it — the marker sits UNDER the text, as in the reference */
+.hl .w {
+  position: relative;
+}
+.hl-bar {
+  position: absolute;
+  top: 6%;
+  bottom: -2%;
+  left: -10px;
+  right: -10px;
+  background: var(--highlight);
+  border-radius: 6px;
+  transform-origin: 100% 50%;
+}
+
+/* ---------- captions ---------- */
+.cap {
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.cap-pos {
+  position: absolute;
+  left: 0;
+  width: var(--w);
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cap-line {
+  position: relative;
+  filter: drop-shadow(var(--shadow-dx) var(--shadow-dy) var(--shadow-blur) rgba(0, 0, 0, var(--shadow-opacity)));
+}
+.cap-layer {
+  position: relative;
+  column-gap: var(--word-gap);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  direction: rtl;
+  white-space: nowrap;
+}
+.cap-layer.echo {
+  position: absolute;
+  inset: 0;
+}
+.cap .w {
+  display: inline-block;
+}
+.cap .nl {
+  flex-basis: 100%;
+  height: 0;
+}
+.cap-face,
+.cap-broll {
+  font-family: var(--font-caption);
+  font-weight: var(--font-caption-weight);
+  color: var(--caption-text);
+}
+.cap-paper {
+  font-family: var(--font-scene);
+  font-weight: var(--font-scene-weight);
+  color: var(--scene-text);
+}
+.cap .w.em {
+  color: var(--emphasis);
+}
+
+/* ---------- top bar: series label + logo ---------- */
+.topbar {
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.logo {
+  position: absolute;
+  top: var(--logo-top);
+  right: var(--logo-right);
+  width: var(--logo-w);
+  filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.35));
+}
+.label {
+  position: absolute;
+  top: var(--label-top);
+  left: var(--label-left);
+  height: calc(var(--label-size) * 1.5);
+  display: flex;
+  align-items: center;
+}
+.label-sq {
+  position: absolute;
+  top: 2px;
+  right: -14px;
+  width: calc(var(--label-size) * 1.15);
+  height: calc(var(--label-size) * 1.4);
+  background: var(--cream); /* plain cream, no texture (team feedback) */
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.35);
+}
+.label-text {
+  position: relative;
+  display: flex;
+  direction: rtl;
+  column-gap: 0.24em;
+  font-family: var(--font-label);
+  font-weight: var(--font-label-weight);
+  font-size: var(--label-size);
+  color: #fff;
+  white-space: nowrap;
+  filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.4));
+}
+.label-text .w {
+  display: inline-block;
+  font-weight: inherit;
+}
+.label-bar {
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  transform-origin: 0% 50%;
+}
+
+/* ---------- safe-zone guide (preview only; toggle the showGuides variable) ---------- */
+.guides {
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+}
+.guides div {
+  position: absolute;
+  background: rgba(255, 0, 80, 0.22);
+}

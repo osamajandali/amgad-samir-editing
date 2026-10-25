@@ -1,0 +1,79 @@
+# Amjad Samir reels — editing toolkit
+
+This folder turns raw videos of Sheikh Amjad Samir (أمجد سمير) into vertical reels in one fixed house style, rendered with **HyperFrames** (HTML → video). The person using it is not necessarily technical: they drop a video, you do the editing, they generate the b-roll images you ask for and approve the result.
+
+## What the user will ask, and which skill to load
+
+| Request | Skill |
+| --- | --- |
+| "Edit this reel/short" (a trimmed clip), or change an existing reel in `reels/` | `edit-reel` |
+| "Make reels from this lecture / full video" | `reels-from-long-video` (then `edit-reel` per reel) |
+| Anything about the look: captions, emphasis, colours, scenes, SFX, "why does it…" | `amjad-style` (always load before creative decisions) |
+| Image prompts, "the images are ready", replace an image | `broll-image-prompts` |
+
+The general HyperFrames skills (`/hyperframes`, `/hyperframes-core`, `/hyperframes-cli`…) are installed globally; you rarely need them because `scripts/build.mjs` writes valid compositions. Load `/hyperframes-core` only when changing `lib/runtime.js`, `lib/reel.css` or the HTML the builder emits.
+
+## How it works
+
+```
+video ──new-reel.mjs──▶ reels/<slug>/media/source.mp4 + transcript.json + reel.json (draft)
+reel.json ──build.mjs──▶ reels/<slug>/index.html (HyperFrames composition) + IMAGE_PROMPTS.md
+index.html ──hf.mjs render──▶ reels/<slug>/renders/<slug>.mp4
+```
+
+- **`reels/<slug>/reel.json` is the only file you edit per reel.** Times in it are seconds of `media/source.mp4` (same clock as `transcript.json`). Format: `.claude/skills/amjad-style/references/reel-json.md`; full example: `docs/example-reel.json`.
+- `index.html` is generated — never hand-edit it (it says so at the top). Studio canvas edits are overwritten by the next build.
+- House style = `lib/theme.json` (values) + `lib/reel.css` (layout) + `lib/runtime.js` (motion, posterized 12 fps) + `lib/image-style.json` (b-roll prompt style). Changing these changes every reel on its next build.
+
+## Folders
+
+| Path | What |
+| --- | --- |
+| `reels/<slug>/` | one HyperFrames project per reel: `reel.json`, `transcript.json`, `media/`, `images/` (user's b-roll), `IMAGE_PROMPTS.md`, `renders/`, generated `index.html` + `assets/` |
+| `sources/<name>/` | long-video transcripts (`transcript.txt` to read, `CANDIDATES.md` you write) |
+| `scripts/` | `new-reel.mjs`, `transcribe-long.mjs`, `tighten.mjs`, `build.mjs`, `check.mjs`, `hf.mjs` (pinned HyperFrames CLI) |
+| `lib/` | the style engine (theme, css, runtime, image style) |
+| `brand/` | logo (white/brown SVG), fonts (Arsenica Bold/Regular, KA Typical Naskh) |
+| `library/` | treated SFX (+ raw), textures (grunge, grit video), reference b-roll images, reference reel video, overlay example |
+| `docs/` | style explainer transcript (Arabic), `style-frames/` reference stills (AE screenshots, example reel, toolkit output), `example-reel.json` |
+| `reels/test-ashr/` | the reference reel rebuilt with this toolkit (source is the blurred finished reel). Safe to delete; keep `docs/example-reel.json`. |
+
+## Commands (run from this folder)
+
+```bash
+node scripts/new-reel.mjs "<video>" --slug <slug> --series "<label>" [--in t --out t] [--transcript sources/<n>/transcript.json]
+node scripts/transcribe-long.mjs "<long video>" --name <name>
+node scripts/tighten.mjs reels/<slug> [--gap 0.45] [--punch 1.12]
+node scripts/build.mjs reels/<slug>
+node scripts/check.mjs reels/<slug>                        # filtered `hyperframes check`; must end with 0 error(s)
+node scripts/hf.mjs snapshot reels/<slug> --at 1,5.5 --no-end --describe false
+node scripts/hf.mjs preview reels/<slug> --background       # Studio URL for the user; stop with: node scripts/hf.mjs preview reels/<slug> --stop
+node scripts/hf.mjs render reels/<slug> --fps 30 --quality delivery --output reels/<slug>/renders/<slug>.mp4
+```
+
+Environment: macOS, `ffmpeg`/`ffprobe` from Homebrew, Node 20 default + Node 24 via nvm (`scripts/lib/env.mjs` picks Node ≥ 22 for the HyperFrames CLI automatically). HyperFrames is pinned to `hyperframes@0.8.174` in `scripts/lib/env.mjs`; bump it deliberately (`npx hyperframes@latest upgrade --check` style), then rebuild + check the test reel.
+
+## Known check findings (accepted, filtered by `scripts/check.mjs`)
+
+- `nested_structure_needs_subcomposition`, `timeline_track_too_dense` — the builder writes one self-contained `index.html` on purpose; these are Studio readability hints, renders are unaffected.
+- `content_overlap` inside `#cap-N-pos` — the echo trail is stacked copies of the same words.
+- `contrast_aa_failure` on the series label (`<b>` words) — white label with shadow over the light marble wall is the brand look.
+
+Anything else `check.mjs` prints is real: fix it.
+
+## Working rules
+
+- Show the user progress in plain language; they care about the reel, not the code.
+- Ask before rendering a final (`--quality delivery`); drafts (`--quality draft`) are fine to make for your own checks.
+- Hadith/Quran text on screen must be exact — verify from a reliable source and tell the user to double-check religious text before publishing.
+- Every time a reel has b-roll, end your message with where the images go: `reels/<slug>/images/<id>.png` as listed in `reels/<slug>/IMAGE_PROMPTS.md`.
+- Never upload, publish or share the font files or the user's videos anywhere.
+
+## Team feedback log (rules learned from review — keep following them)
+
+- **Title box**: the cream square behind the series label is plain, no texture (`lib/reel.css` `.label-sq`).
+- **Jump cuts**: no tiny cuts or zoom flicker. Shots ≥ 2 s, a cut removes ≥ 0.45 s, zoom alternates only across real cuts (`scripts/tighten.mjs`, warnings in `build.mjs`).
+- **Tatweel**: one visible tatweel in most captions, like the reference reel — not a few per reel (`arabic-captions.md` §4, warnings in `build.mjs`).
+- **One line per caption**: no two-line captions, the closing verse/question included — split into two captions instead.
+- **Series label** may be a Quran phrase with tatweel when the user gives it (e.g. «ألهاكـم التَكاثُـر»).
+- **B-roll images**: bright, warm, sunlit painterly look — never gothic, gloomy, night or cathedral-like (`lib/image-style.json`). **Modesty**: no woman who is not fully covered anywhere in an image, background included (prefer no women). Check every generated image for this and for alcohol, churches/crosses and readable text before using it; ask for a regenerate otherwise.

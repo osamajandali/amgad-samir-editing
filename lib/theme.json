@@ -1,0 +1,99 @@
+{
+  "_comment": "Global look of every reel. Values come from the style explainer (After Effects settings). A reel can override any key with a \"theme\" object in its reel.json.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "posterizeFps": 12,
+
+  "colors": {
+    "brown": "#74624E",
+    "cream": "#DBCDBD",
+    "gray": "#AAAAAA",
+    "black": "#000000",
+    "captionText": "#FFFFFF",
+    "sceneText": "#F6F1EA",
+    "emphasis": "#E6D5BE",
+    "cardText": "#FFFFFF",
+    "highlight": "rgba(116, 98, 78, 0.85)",
+    "cardBg": "#CBBDAB"
+  },
+
+  "fonts": {
+    "caption": "Arsenica",
+    "captionWeight": 700,
+    "scene": "KA Typical Naskh",
+    "sceneWeight": 400,
+    "label": "Arsenica",
+    "labelWeight": 700
+  },
+
+  "_tatweel": "Writers type ONE tatweel (ـ). Arsenica/Naskh tatweel glyphs are very narrow, so the builder repeats it this many times to get the visible stretch seen in the reference reel.",
+  "tatweelRepeat": 4,
+
+  "shadow": { "opacity": 0.4, "distance": 15, "softness": 30, "angle": 135 },
+
+  "caption": {
+    "size": 70,
+    "emSize": 76,
+    "y": 1225,
+    "maxWidth": 880,
+    "lineHeight": 1.35,
+    "wordGap": 0.26
+  },
+  "sceneCaption": {
+    "brollFont": "caption",
+    "paperFont": "scene",
+    "size": 72,
+    "emSize": 80,
+    "paperSize": 96,
+    "paperEmSize": 106,
+    "y": 1060
+  },
+
+  "wordIn": { "dur": 0.33, "dy": 46, "ease": "power3.out" },
+  "chunkOut": { "dur": 0.24, "dy": -16, "ease": "power1.in" },
+  "echo": { "copies": 5, "spacing": 0.07, "decay": 0.7, "opacity": 0.7 },
+
+  "matchMotion": { "dist": 7, "scale": 1.06, "blur": 10, "inDur": 0.25, "outDur": 0.12 },
+
+  "card": {
+    "width": 932,
+    "height": 566,
+    "radius": 30,
+    "startWidth": 130,
+    "startHeight": 76,
+    "growDur": 0.5,
+    "textSize": 54,
+    "textureOpacity": 0.5,
+    "lineGap": 0.42,
+    "highlightDur": 1.0
+  },
+
+  "topBar": {
+    "logoWidth": 140,
+    "logoTop": 160,
+    "logoRight": 90,
+    "labelLeft": 80,
+    "labelTop": 186,
+    "labelSize": 46
+  },
+
+  "safeZone": { "top": 150, "bottom": 420, "left": 60, "right": 130 },
+
+  "sfx": {
+    "shutter": { "file": "shutter.wav", "volume": 0.55 },
+    "typewriter": { "file": "typewriter.wav", "volume": 0.6 },
+    "hit": { "file": "hit.wav", "volume": 0.355 },
+    "clock": { "file": "clock.wav", "volume": 0.5 },
+    "marker": { "file": "marker.wav", "volume": 0.7 }
+  },
+  "autoSfx": { "shutterOnImage": true, "typewriterOnPaperWords": true, "markerOnHighlight": true },
+
+  "textures": {
+    "imageGrungeOpacity": 0.55,
+    "_brollScrim": "opacity of the soft dark band behind b-roll captions (bright images need it); 0 disables",
+    "brollScrim": 0.42,
+    "_paper": "paper and card scenes use grunge.jpg at full strength inside their own background (see .scene-paper in lib/reel.css)",
+    "gritOpacity": 0.5
+  }
+}

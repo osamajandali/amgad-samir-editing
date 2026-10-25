@@ -1,0 +1,13 @@
+{
+  "name": "amjad-reels",
+  "private": true,
+  "type": "module",
+  "description": "Amjad Samir reel editing toolkit (HyperFrames). Open this folder in Claude Code and ask for a reel.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "new": "node scripts/new-reel.mjs",
+    "long": "node scripts/transcribe-long.mjs",
+    "build": "node scripts/build.mjs",
+    "hf": "node scripts/hf.mjs"
+  }
+}

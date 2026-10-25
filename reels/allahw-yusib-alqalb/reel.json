@@ -1,0 +1,129 @@
+{
+  "slug": "allahw-yusib-alqalb",
+  "title": "اللهو يصيب القلب",
+  "series": "ألهاكـم التَكاثُـر",
+  "source": "media/source.mp4",
+  "origin": {"file": "/Users/osama/Desktop/Others/amgad-samir-editing/uneditted/اللهو يصيب القلب .mp4", "in": 0, "out": 77.466666},
+  "sourceInfo": {"width": 1920, "height": 1080, "duration": 77.5},
+  "framing": {"x": 0.53, "y": 0.5, "zoom": 1},
+  "segments": [
+    {"in": 0, "out": 3.698},
+    {"in": 4.275, "out": 10.63, "zoom": 1.1},
+    {"in": 11.505, "out": 20.797},
+    {"in": 21.532, "out": 24.911, "zoom": 1.1},
+    {"in": 25.479, "out": 46.795},
+    {"in": 48.4, "out": 72.95},
+    {"in": 73.85, "out": 76.384, "zoom": 1.12}
+  ],
+  "captions": [
+    {"t": 0, "end": 1.9, "text": "مع وجود وسائل التواصـل", "times": [0,0.24,0.71,1.32]},
+    {"t": 2.17, "end": 3.5, "text": "ومواقع التواصـل", "times": [2.17,2.89]},
+    {"t": 3.63, "end": 5, "text": "الصورة يا جماعـة", "times": [3.63,4.52,4.72]},
+    {"t": 5.07, "end": 7.1, "text": "بقت *خطيـرة* جدًا جدًا", "times": [5.07,5.49,6.03,6.63]},
+    {"t": 7.19, "end": 9.3, "text": "وبقت مؤذية للقلـوب", "times": [7.19,8.22,8.76]},
+    {"t": 9.41, "end": 10.6, "text": "خلّي بالـك", "times": [9.41,9.96]},
+    {"t": 11.52, "end": 12.2, "text": "مما قيـل", "times": [11.52,11.9]},
+    {"t": 12.27, "end": 14.4, "text": "إن ﴿أَلْهَاكُمُ﴾ من *اللهـو*", "times": [12.27,12.63,13.55,13.84]},
+    {"t": 14.45, "end": 16.5, "text": "وقالوا إن الفـرق", "times": [14.45,15.41,15.64]},
+    {"t": 16.59, "end": 17.3, "text": "بين اللهو واللعـب", "times": [16.59,16.66,16.93]},
+    {"t": 17.38, "end": 18.4, "text": "مما قيـل", "times": [17.38,18]},
+    {"t": 18.44, "end": 20.6, "text": "إن اللهـو يصيب *القلب*", "times": [18.44,19.02,19.36,19.96]},
+    {"t": 20.71, "end": 23.1, "text": "واللعب ^يصيب *الجـوارح*", "times": [20.71,20.71,22.39]},
+    {"t": 23.26, "end": 24.2, "text": "مفهومـة؟", "times": [23.26]},
+    {"t": 24.3, "end": 27.3, "text": "يعني اللهو يصيب القلـب", "times": [24.3,25.82,25.97,26.57]},
+    {"t": 27.47, "end": 29.75, "text": "يعني من كُتر التشويـش", "times": [27.47,28.5,28.9,29.32]},
+    {"t": 29.83, "end": 30.55, "text": "اللي إنت شايـف", "times": [29.83,30.27,30.34]},
+    {"t": 30.63, "end": 31.15, "text": "على وسائـل", "times": [30.63,30.85]},
+    {"t": 31.22, "end": 32.15, "text": "أو مواقع التواصـل", "times": [31.22,31.38,31.8]},
+    {"t": 32.24, "end": 32.7, "text": "تدخل هنـا", "times": [32.24,32.52]},
+    {"t": 32.74, "end": 34.3, "text": "تلاقي اللي سافـر", "times": [32.74,33.09,33.71]},
+    {"t": 34.36, "end": 35.2, "text": "وتدخل هنـا", "times": [34.36,35.02]},
+    {"t": 35.23, "end": 36.25, "text": "تلاقي اللي مصوّر نفسـه", "times": [35.23,35.58,35.75,36.03]},
+    {"t": 36.28, "end": 36.8, "text": "في المطعـم", "times": [36.28,36.42]},
+    {"t": 36.84, "end": 37.45, "text": "وتدخل هنـا", "times": [36.84,37.19]},
+    {"t": 37.47, "end": 38.1, "text": "تلاقي اللي مصـوّر", "times": [37.47,37.75,37.92]},
+    {"t": 38.17, "end": 39.35, "text": "التليفون الجديـد", "times": [38.17,38.61]},
+    {"t": 39.41, "end": 40.4, "text": "وتدخل هنا تصـوّر", "times": [39.41,39.88,40.19]},
+    {"t": 40.45, "end": 41.75, "text": "تلاقي اللي جاب العربيـة", "times": [40.45,40.9,41,41.26]},
+    {"t": 41.83, "end": 43.2, "text": "وهنا اللي بيصوّر *شقتـه*", "times": [41.83,42.33,42.56,42.96]},
+    {"t": 43.28, "end": 44.9, "text": "^وهنا ^اللي ^بيصوّر *فيلتـه*", "times": [43.28,43.28,43.28,44.5]},
+    {"t": 44.97, "end": 46.79, "text": "^وهنا ^اللي في *قصـره*", "times": [44.97,44.97,46.02,46.39]},
+    {"t": 48.48, "end": 50.1, "text": "*قلبـك* هتلاقيه إزاي؟", "times": [48.48,48.95,49.79]},
+    {"t": 50.19, "end": 51.1, "text": "وتفضـل إنت", "times": [50.19,50.89]},
+    {"t": 51.19, "end": 52.7, "text": "في الدوامـة دي", "times": [51.19,51.72,52.4]},
+    {"t": 52.76, "end": 53.95, "text": "خصوصًا إذا كـان", "times": [52.76,53.25,53.67]},
+    {"t": 54.03, "end": 55.25, "text": "اللي عمـل ده", "times": [54.03,54.6,55.07]},
+    {"t": 55.32, "end": 56.15, "text": "من *أقرانـك*", "times": [55.32,55.56]},
+    {"t": 56.22, "end": 57.2, "text": "يعني صاحبـي", "times": [56.22,56.71]},
+    {"t": 57.29, "end": 58.55, "text": "فصاحبي سافـر", "times": [57.29,58.09]},
+    {"t": 58.64, "end": 59.75, "text": "المكان الفلانـي", "times": [58.64,59.2]},
+    {"t": 59.85, "end": 61, "text": "تفضل إنت مشغـول", "times": [59.85,60.21,60.49]},
+    {"t": 61.09, "end": 61.85, "text": "إنك تسافر زيّـه", "times": [61.09,61.15,61.61]},
+    {"t": 61.88, "end": 62.75, "text": "أو مكان شبهـه", "times": [61.88,62.07,62.41]},
+    {"t": 62.8, "end": 63.8, "text": "أو أعلى منـه", "times": [62.8,63.03,63.5]},
+    {"t": 63.86, "end": 65.6, "text": "جاب التليفون الفلانـي", "times": [63.86,64.88,65.31]},
+    {"t": 65.67, "end": 66.15, "text": "فتفضل مشغـول", "times": [65.67,65.93]},
+    {"t": 66.2, "end": 66.95, "text": "إنك تجيب التليفـون", "times": [66.2,66.36,66.6]},
+    {"t": 66.99, "end": 67.33, "text": "اللي زيّـه", "times": [66.99,67.21]},
+    {"t": 67.36, "end": 68.35, "text": "أو اللي أعلى منـه", "times": [67.36,67.46,67.82,68.06]},
+    {"t": 68.42, "end": 71, "text": "السيارة… البيـت", "times": [68.42,69.98]},
+    {"t": 71.1, "end": 71.8, "text": "وهكـذا", "times": [71.1]},
+    {"t": 71.9, "end": 72.9, "text": "فقـال:", "times": [71.9]},
+    {"t": 74.3, "end": 76.38, "text": "﴿أَلْهَاكُمُ *التَّكَاثُرُ*﴾", "times": [74.3,75.3], "cut": true}
+  ],
+  "scenes": [
+    {"type": "paper", "from": 17.35, "to": 23.2},
+    {
+      "type": "images",
+      "from": 32.2,
+      "to": 46.79,
+      "images": [
+        {
+          "id": "b01",
+          "at": 32.2,
+          "note": "تلاقي اللي سافر — someone showing off a trip",
+          "prompt": "A young man in loose modest clothing, seen from behind on a sunny terrace, holding up a smartphone to photograph a sunlit old Middle-Eastern city of domes and minarets, clear warm sky, a small airplane trail high above, wide shot"
+        },
+        {
+          "id": "b02",
+          "at": 34.36,
+          "note": "مصوّر نفسه في المطعم — photographing himself in a restaurant",
+          "prompt": "A bright, elegant restaurant table beside a large sunny window, a lavish plated meal with glasses of water and fresh orange juice, a man's hand holding a smartphone above the plate to photograph it, the person out of frame, no other diners visible, medium shot"
+        },
+        {
+          "id": "b03",
+          "at": 36.84,
+          "note": "مصوّر التليفون الجديد — showing off the new phone",
+          "prompt": "Close-up of a man's hands unboxing a brand-new smartphone on a light wooden table in soft morning window light, clean and bright, blank screen, no logos"
+        },
+        {
+          "id": "b04",
+          "at": 39.41,
+          "note": "جاب العربية — the new car",
+          "prompt": "A gleaming new luxury car in the driveway of a modern cream-stone villa on a bright sunny afternoon, a man in loose clothing seen from behind photographing it with his phone, palm trees, wide shot"
+        },
+        {
+          "id": "b05",
+          "at": 41.83,
+          "note": "بيصوّر شقته… فيلته — apartment, then villa",
+          "prompt": "A grand modern villa of cream stone and glass with a turquoise pool and palm trees in warm late-afternoon sun, seen from a low angle, nobody by the pool, wide shot"
+        },
+        {
+          "id": "b06",
+          "at": 44.97,
+          "note": "اللي في قصره — the palace (peak of the escalation)",
+          "prompt": "A vast Arabian palace of cream stone with tall horseshoe arches, domes, fountains and a long reflecting pool in bright golden afternoon light, one tiny man in a white thobe at the entrance looking up, wide shot"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {"type": "clock", "at": 32.24},
+    {"type": "hit", "at": 48.48},
+    {"type": "hit", "at": 75.3}
+  ],
+  "theme": {
+    "_why": "sheikh wears a white thobe here: darker, tighter caption shadow so white/cream text stays readable",
+    "shadow": {"opacity": 0.75, "distance": 9, "softness": 18, "angle": 135}
+  }
+}

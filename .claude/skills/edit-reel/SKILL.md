@@ -13,17 +13,18 @@ Run everything from the project root. All commands work on the user's default No
 
 If the user names a reel that already exists in `reels/`, skip to the step their request touches (edit `reel.json` → rebuild → check → snapshot). Don't re-create it.
 
-## 1. Ask the channel and the title, then create the reel
+## 1. Create the reel (the channel comes from the video)
 
-**Before running anything, ask the channel and the title** — every time, even when everything else seems clear: the channel changes how the Sheikh's face is framed, and the title is the text at the top-left of every frame. Use the question window exactly as described in the project CLAUDE.md → "First questions": one `AskUserQuestion` call with two separate questions (القناة: العامة / العلمية · العنوان: typed in Other, or `بدون عنوان` → `--series ""`).
+Don't ask anything up front. The channel is in the footage: the scientific layout (book page left, the Sheikh in a gold-framed card with the «الشيخ / أمجد سمير» pill on the right) means القناة العلمية, anything else القناة العامة. `new-reel.mjs` detects it and prints the result; glance at a frame yourself and pass `--channel` only to override a wrong detection. Tell the user which channel you used.
 
 ```bash
-node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> --channel general|scientific --series "<title in Arabic>"
+node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> [--series "<label>"]
 # a range of a longer video:
-node scripts/new-reel.mjs "<video>" --slug <slug> --channel … --series "…" --in 12:30.5 --out 13:41 [--transcript sources/<name>/transcript.json]
+node scripts/new-reel.mjs "<video>" --slug <slug> --in 12:30.5 --out 13:41 [--transcript sources/<name>/transcript.json]
 ```
 
-- `--series` is the **title** the user gave (top-left text, e.g. «ربع المهلكات ٣»); it may carry a tatweel. `--series ""` hides it. The script refuses to run without `--channel` and `--series`.
+- `--series` is the top-left label; pass it only when the user gave one (it may carry a tatweel). Without it the label is hidden.
+- Scientific channel: the source already contains the framed card, name pill and dots — the draft's `framing` crops onto them. Check the first snapshot: the card should sit centred with its gold border fully visible; nudge `framing.x` if not. Don't add zoom punch-ins (`tighten.mjs` skips them for this channel).
 - It also records `outputName` = the video's file name, so the final render matches the original file (see step 8).
 - This normalises the video to `media/source.mp4` (30 fps, −14 LUFS), runs Whisper large-v3 in Arabic (~1–2 min per minute of audio; first run downloads the model), drafts `reel.json`, and builds once.
 - The slug must be latin-safe (`ashr-amal-afdal`), the title can be Arabic.

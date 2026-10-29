@@ -10,12 +10,13 @@
 //   --pad    breathing room kept before/after each word                (default 0.12)
 //   --min-cut  a pause is only removed if at least this much goes      (default 0.45)
 //   --min-shot no shot (segment) shorter than this — tiny shots with a zoom change read as glitches (default 2.0)
-//   --punch  zoom used on every other segment; 1 disables punch-ins    (default 1.12)
+//   --punch  zoom used on every other segment; 1 disables punch-ins    (default 1.12; 1 for the scientific
+//            channel, whose frame is burned into the source — theme.json channels.<channel>.punch)
 //   --from/--to  only keep source between these times (trim head/tail)
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { args, parseTime, probe } from "./lib/env.mjs";
+import { ROOT, args, parseTime, probe } from "./lib/env.mjs";
 import { stringify } from "./lib/json.mjs";
 
 const a = args(process.argv.slice(2));
@@ -26,11 +27,12 @@ if (!dir) {
 }
 const gap = Number(a.gap ?? 0.45);
 const pad = Number(a.pad ?? 0.12);
-const punch = Number(a.punch ?? 1.12);
 const minCut = Number(a["min-cut"] ?? 0.45);
 const minShot = Number(a["min-shot"] ?? 2.0);
 const specPath = path.join(dir, "reel.json");
 const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
+const channels = JSON.parse(fs.readFileSync(path.join(ROOT, "lib/theme.json"), "utf8")).channels;
+const punch = Number(a.punch ?? channels[spec.channel || "general"]?.punch ?? 1.12);
 const src = path.join(dir, spec.source || "media/source.mp4");
 const from = parseTime(a.from) ?? 0;
 const to = parseTime(a.to) ?? probe(src).duration;

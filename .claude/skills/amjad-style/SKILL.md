@@ -15,7 +15,7 @@ The editor's own target: *at least one or two animated scenes per reel, the rest
 
 ## Two channels
 
-The same style serves two channels; the user says which one for every new video (ask — see the project CLAUDE.md). **القناة العامة** (`"channel": "general"`) is everything described here. **القناة العلمية** (`"channel": "scientific"`) changes only the face shots: the Sheikh sits in a rounded card with a thin gold border on dark brown, with a «الشيخ / أمجد سمير» pill + mic icon below it and face captions inside the card (`library/reference-video/scientific-reel.mp4`, `docs/style-frames/scientific-channel-frame.jpg`). Captions, scenes, b-roll, SFX, label and logo are identical.
+The same style serves two channels; the video itself shows which one (see the project CLAUDE.md → "Channel"). **القناة العامة** (`"channel": "general"`) is everything described here. **القناة العلمية** (`"channel": "scientific"`) changes only the face shots: its source video already has the design burned in (the Sheikh in a gold-framed card, «الشيخ / أمجد سمير» pill + mic, dots), so the reel is just a 9:16 crop of that part of the frame — no punch-in zooms, face captions inside the card (`library/reference-video/scientific-reel.mp4`, `docs/style-frames/scientific-channel-frame.jpg`). Captions, scenes, b-roll, SFX, label and logo are identical.
 
 ## Read next (by task)
 

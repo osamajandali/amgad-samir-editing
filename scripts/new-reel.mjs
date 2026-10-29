@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 // Create a new reel project from a video (an already-trimmed reel, or a range of a long video).
 //
-//   node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific --series "عشر ذي الحجة" [--title "..."]
+//   node scripts/new-reel.mjs <video> --slug <slug> [--channel general|scientific] [--series "عشر ذي الحجة"] [--title "..."]
 //                             [--in 12:30 --out 13:42]          # cut a range out of a long video
 //                             [--transcript sources/<name>/transcript.json]  # reuse a long-video transcript
 //                             [--model large-v3] [--no-transcribe] [--force]
 //
 // Produces reels/<slug>/ : media/source.mp4 (H.264, 30fps, loudness-normalised), transcript.json,
 // a first-draft reel.json (auto-chunked 3–4 word captions, no scenes yet), index.html, images/.
-// --channel and --series (the title shown at the top of the video; "" hides it) are required: ask the user.
+// The channel is detected from the video (the scientific layout has the «الشيخ / أمجد سمير» pill burned in);
+// --channel overrides it. --series is the label at the top (only when the user gives one).
 // The final render is named after the video file ("outputName"; "<name> - 2" for a second reel cut from it).
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { ROOT, HF, hf, run, parseTime, probe, args, slugify } from "./lib/env.mjs";
 import { autoChunk } from "./lib/captions.mjs";
 import { stringify } from "./lib/json.mjs";
@@ -20,20 +22,17 @@ import { build } from "./build.mjs";
 const a = args(process.argv.slice(2));
 const video = a._[0];
 if (!video || !fs.existsSync(video)) {
-  console.error('usage: node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific --series "<title>" [--in t --out t] [--transcript file]');
-  process.exit(1);
-}
-if (a.series === undefined || a.series === true) {
-  console.error('--series is required: the video title shown at the top (ask the user; --series "" hides it)');
-  process.exit(1);
-}
-const channel = a.channel;
-if (!["general", "scientific"].includes(channel)) {
-  console.error(`--channel is required (ask the user): "general" (القناة العامة) or "scientific" (القناة العلمية)${channel ? `, got "${channel}"` : ""}`);
+  console.error("usage: node scripts/new-reel.mjs <video> --slug <slug> [--channel general|scientific] [--series ...] [--in t --out t] [--transcript file]");
   process.exit(1);
 }
 const tIn = parseTime(a.in) ?? 0;
 const tOut = parseTime(a.out);
+const channels = JSON.parse(fs.readFileSync(path.join(ROOT, "lib/theme.json"), "utf8")).channels;
+const channel = a.channel || detectChannel(video, tIn, tOut ?? probe(video).duration);
+if (!channels[channel]) {
+  console.error(`--channel must be "general" (القناة العامة) or "scientific" (القناة العلمية), got "${channel}"`);
+  process.exit(1);
+}
 const slug = slugify(a.slug || `${path.basename(video, path.extname(video))}${a.in ? "-" + Math.round(tIn) : ""}`);
 const reelDir = path.join(ROOT, "reels", slug);
 if (fs.existsSync(path.join(reelDir, "reel.json")) && !a.force) {
@@ -110,14 +109,15 @@ fs.writeFileSync(
 // 4. first-draft reel.json
 const reel = {
   slug,
-  title: a.title || a.series,
-  series: a.series,
+  title: a.title || "",
+  series: a.series ?? "",
   channel,
   outputName: outputName(video),
   source: "media/source.mp4",
   origin: { file: path.resolve(video), in: tIn, out: tOut ?? info.duration },
   sourceInfo: { width: src.width, height: src.height, duration: +src.duration.toFixed(3) },
-  framing: { x: 0.5, y: 0.5, zoom: 1 },
+  // the scientific channel's source has the framed card on its right: start from the channel's crop
+  framing: { x: 0.5, y: 0.5, zoom: 1, ...channels[channel].framing },
   segments: [{ in: 0, out: +src.duration.toFixed(3) }],
   captions: autoChunk(words),
   scenes: [],
@@ -141,4 +141,22 @@ function outputName(video) {
     if (fs.existsSync(f) && JSON.parse(fs.readFileSync(f, "utf8")).origin?.file === src) n++;
   }
   return n === 1 ? base : `${base.trimEnd()} - ${n}`;
+}
+
+// scientific videos carry the «الشيخ / أمجد سمير» pill at a fixed spot: compare that spot with the saved template
+// (SSIM ≈ 0.99 on scientific videos, ≈ 0.1 on general ones) at three moments of the clip
+function detectChannel(video, from, to) {
+  const { template, crop, minSsim } = channels.scientific.detect;
+  const [w, h, x, y] = crop;
+  const scores = [0.15, 0.5, 0.85].map((f) => {
+    const r = spawnSync("ffmpeg", [
+      "-hide_banner", "-ss", String(from + f * (to - from)), "-i", video, "-i", path.join(ROOT, template), "-frames:v", "1",
+      "-filter_complex", `[0:v]scale=1920:1080,crop=${w}:${h}:${x}:${y},format=gray[a];[1:v]format=gray[b];[a][b]ssim`, "-f", "null", "-",
+    ], { encoding: "utf8" });
+    return Number((r.stderr.match(/All:([\d.]+)/) || [])[1] ?? 0);
+  });
+  const score = scores.sort((p, q) => p - q)[1];
+  const channel = score >= minSsim ? "scientific" : "general";
+  console.log(`→ channel: ${channel} (${channel === "scientific" ? "القناة العلمية" : "القناة العامة"}), detected — name-pill match ${score.toFixed(2)}`);
+  return channel;
 }

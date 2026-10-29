@@ -80,31 +80,14 @@
 
   "safeZone": { "top": 150, "bottom": 420, "left": 60, "right": 130 },
 
-  "_channels": "reel.json \"channel\" picks one of these and deep-merges it over this theme (the reel's own \"theme\" still wins). \"general\" (القناة العامة) is the theme as is: full-screen face. \"scientific\" (القناة العلمية) puts the face in a thin gold-framed card on near-black brown with a name pill under it (reference: docs/style-frames/scientific-channel-frame.jpg).",
+  "_channels": "reel.json \"channel\" picks one of these and deep-merges it over this theme (the reel's own \"theme\" still wins). \"general\" (القناة العامة): the face full screen. \"scientific\" (القناة العلمية): the landscape source already carries the design (gold-framed card, «الشيخ / أمجد سمير» pill, dots) on its right side; the reel is a full-height crop of that part (framing.x), with no zoom punch-ins so the frame never jumps. new-reel.mjs detects it by matching the burned-in name pill (detect.crop = w,h,x,y in a 1920x1080 frame) against detect.template.",
   "channels": {
     "general": {},
     "scientific": {
-      "caption": { "y": 1300, "maxWidth": 820 },
-      "frame": {
-        "bg": "#272422",
-        "bgGlow": "rgba(255, 238, 214, 0.035)",
-        "left": 80,
-        "top": 377,
-        "width": 920,
-        "height": 1120,
-        "radius": 50,
-        "border": 9,
-        "name": "الشيـخ / أمجد سميـر",
-        "nameFont": "Arsenica",
-        "nameSize": 74,
-        "nameColor": "#D2BC9C",
-        "pillTop": 1530,
-        "pillLeft": 104,
-        "pillRight": 86,
-        "pillHeight": 140,
-        "micSize": 170,
-        "dots": { "right": 42, "top": 1750, "cols": 8, "rows": 3, "gap": 42, "gapY": 37 }
-      }
+      "detect": { "template": "library/scientific-pill.png", "crop": [500, 100, 1295, 858], "minSsim": 0.6 },
+      "framing": { "x": 0.802, "y": 0.5, "zoom": 1 },
+      "punch": 1,
+      "caption": { "y": 1300, "maxWidth": 820 }
     }
   },
 

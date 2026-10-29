@@ -2,25 +2,23 @@
 
 This folder turns raw videos of Sheikh Amjad Samir (أمجد سمير) into vertical reels in one fixed house style, rendered with **HyperFrames** (HTML → video). The person using it is not necessarily technical: they drop a video, you do the editing, they generate the b-roll images you ask for and approve the result.
 
-## First questions for every new video: channel and title
+## Channel: read it from the video, don't ask
 
-When the user drops a video to edit (a trimmed reel or a long lecture), **before doing anything else ask two questions: which channel (القناة العامة or القناة العلمية) and what the video's title is.** Don't guess either from the file name or content.
+When the user drops a video to edit (a trimmed reel or a long lecture), **don't ask anything up front** — no channel question, no title question. The channel shows in the video itself:
 
-**Ask them with the `AskUserQuestion` tool (the question window), not in chat text, as two separate questions in one call:**
+- **القناة العلمية**: a landscape frame with a book page on the left and, on the right, the Sheikh in a gold-framed card with the «الشيخ / أمجد سمير» pill, mic icon and dots burned in.
+- **القناة العامة**: anything else (the Sheikh's face filling the frame).
 
-1. **Channel** — question «القناة العامة ولا القناة العلمية؟», header `القناة`, options `القناة العامة` and `القناة العلمية` (no recommendation, no default).
-2. **Title** — question «إيه عنوان الفيديو؟ (اكتبه في خانة Other)», header `العنوان`, options `بدون عنوان` (→ `--series ""`) and `سأكتبه` (→ ask again in the window with the same title question if they pick it without typing). The user types the real title in **Other**. Don't offer a title guessed from the file name or content.
+`new-reel.mjs` detects it by matching the burned-in name pill against `library/scientific-pill.png` and prints `→ channel: … detected — name-pill match 0.99`. Look at a frame of the video yourself too; if what you see disagrees with the detection, pass `--channel general|scientific` to override. Tell the user in one line which channel you used.
 
-Run nothing until both are answered.
-
-The title is the text shown at the top-left of every frame (`reel.json` `"series"`, e.g. «ربع المهلكات ٣»); for a long video ask the channel once and the title for every reel you cut from it (one title question per reel, same window). The channel goes into `reel.json` as `"channel"`:
+The series label at the top-left (`reel.json` `"series"`) is only set when the user gives one (`--series "…"`); otherwise it stays empty. The channel goes into `reel.json` as `"channel"`:
 
 | Channel | `channel` | Look |
 | --- | --- | --- |
 | القناة العامة (general) | `"general"` | the house style as is: the Sheikh's face full screen |
-| القناة العلمية (scientific) | `"scientific"` | same style, but the Sheikh's face sits in a thin gold-framed rounded card on near-black brown, with a «الشيخ / أمجد سمير» name pill and mic icon under it (reference: `library/reference-video/scientific-reel.mp4`, still: `docs/style-frames/scientific-channel-frame.jpg`). B-roll, paper and card scenes stay full screen. |
+| القناة العلمية (scientific) | `"scientific"` | the landscape source video **already has the design burned in** (book page on the left; on the right the Sheikh in a gold-framed card, the «الشيخ / أمجد سمير» pill with mic icon, dots). The reel is a full-height 9:16 crop of the right side (`framing.x` 0.802 from `lib/theme.json` → `channels.scientific`), no zoom punch-ins (the frame would jump), face captions inside the card. Nothing is drawn on top. Reference: `library/reference-video/scientific-reel.mp4`, still: `docs/style-frames/scientific-channel-frame.jpg`. If a video's card sits elsewhere, adjust `framing.x` in that reel's `reel.json` and check a snapshot. |
 
-Values live in `lib/theme.json` → `channels`. `node scripts/new-reel.mjs … --channel general|scientific --series "<title>"` writes both into the draft and refuses to run without them.
+Values live in `lib/theme.json` → `channels` (`scientific.detect` holds the pill template, its spot and the match threshold). `new-reel.mjs` writes the channel and its crop into the draft.
 
 **Final file name = the original video's file name.** `new-reel.mjs` records it in `reel.json` `"outputName"` (a second reel cut from the same file gets `"<name> - 2"`), and `node scripts/render.mjs reels/<slug>` writes `reels/<slug>/renders/<outputName>.mp4`. Always render with `render.mjs`, never with a hand-written `--output`.
 
@@ -56,14 +54,14 @@ index.html ──render.mjs──▶ reels/<slug>/renders/<original video name>.
 | `scripts/` | `new-reel.mjs`, `transcribe-long.mjs`, `tighten.mjs`, `build.mjs`, `check.mjs`, `render.mjs`, `hf.mjs` (pinned HyperFrames CLI) |
 | `lib/` | the style engine (theme, css, runtime, image style) |
 | `brand/` | logo (white/brown SVG), fonts (Arsenica Bold/Regular, KA Typical Naskh) |
-| `library/` | treated SFX (+ raw), textures (grunge, grit video), reference b-roll images, reference reel video, overlay example |
+| `library/` | treated SFX (+ raw), textures (grunge, grit video), reference b-roll images, reference reel video, overlay example, `scientific-pill.png` (channel detection template) |
 | `docs/` | style explainer transcript (Arabic), `style-frames/` reference stills (incl. `scientific-channel-frame.jpg`) (AE screenshots, example reel, toolkit output), `example-reel.json` |
 | `reels/test-ashr/` | the reference reel rebuilt with this toolkit (source is the blurred finished reel). Safe to delete; keep `docs/example-reel.json`. |
 
 ## Commands (run from this folder)
 
 ```bash
-node scripts/new-reel.mjs "<video>" --slug <slug> --channel general|scientific --series "<title>" [--in t --out t] [--transcript sources/<n>/transcript.json]
+node scripts/new-reel.mjs "<video>" --slug <slug> [--channel general|scientific] [--series "<label>"] [--in t --out t] [--transcript sources/<n>/transcript.json]
 node scripts/transcribe-long.mjs "<long video>" --name <name>
 node scripts/tighten.mjs reels/<slug> [--gap 0.45] [--punch 1.12]
 node scripts/build.mjs reels/<slug>

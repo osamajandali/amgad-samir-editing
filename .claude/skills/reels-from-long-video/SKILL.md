@@ -5,9 +5,9 @@ description: Turn a full lecture/lesson/podcast of Sheikh Amjad Samir into sever
 
 # Reels from a long video
 
-## 0. Ask the channel
+## 0. The channel comes from the video
 
-Before anything else ask the user, in the question window (`AskUserQuestion`, a question of its own): **القناة العامة ولا القناة العلمية؟** (options `القناة العامة` / `القناة العلمية`). All reels cut from this video go to that channel (pass `--channel general|scientific` to every `new-reel.mjs` call below). See the project CLAUDE.md → "First questions". Each reel's **title** is asked when the user picks the candidates (step 2).
+Don't ask. Look at a frame: the scientific layout (book page left, framed card with the «الشيخ / أمجد سمير» pill right) is القناة العلمية, anything else القناة العامة. `new-reel.mjs` detects it for every reel cut below (see the project CLAUDE.md → "Channel"); tell the user which one you used.
 
 ## 1. Transcribe once
 
@@ -27,14 +27,14 @@ Read `transcript.txt` end to end (in chunks for long files). A good reel moment:
 - Has at least one concrete moment that can carry a b-roll, paper or hadith-card scene.
 - Avoid moments that depend on a slide/whiteboard, a Q&A voice the mic didn't catch, or sensitive rulings the sheikh qualifies later in the lecture (if the qualification is later, include it or skip the moment).
 
-Write `sources/<name>/CANDIDATES.md`: for each candidate — a working Arabic title, `in`/`out` times (start a breath before the first word, end after the last), length, the hook line and the closing line quoted, why it works, and the scene idea. Rank them. Present the list to the user and **let them choose** which to make, and **ask the title for each chosen reel** in the question window — one separate `AskUserQuestion` question per reel (up to 4 per call), e.g. «إيه عنوان ريل ١: <working title>؟», typed in Other, with `بدون عنوان` as an option — before cutting anything. Your working titles are for the candidates list only, not answers.
+Write `sources/<name>/CANDIDATES.md`: for each candidate — a working Arabic title, `in`/`out` times (start a breath before the first word, end after the last), length, the hook line and the closing line quoted, why it works, and the scene idea. Rank them. Present the list to the user and **let them choose** which to make before cutting anything.
 
 ## 3. Make each chosen reel
 
 For each approved candidate:
 
 ```bash
-node scripts/new-reel.mjs "<original video>" --slug <slug> --channel general|scientific --series "<title>" --in <in> --out <out> --transcript sources/<name>/transcript.json
+node scripts/new-reel.mjs "<original video>" --slug <slug> --in <in> --out <out> --transcript sources/<name>/transcript.json
 ```
 
 The final renders are named after the long video's file: the first reel gets `<name>.mp4`, the next ones `<name> - 2.mp4`, `<name> - 3.mp4`… (`outputName` in each `reel.json`; rename it there if the user wants another name).

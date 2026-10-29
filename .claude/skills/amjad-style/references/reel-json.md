@@ -10,9 +10,9 @@ A complete worked example: `docs/example-reel.json` (the reference reel rebuilt)
 {
   "slug": "ashr-amal-afdal",            // folder name
   "title": "العمل في العشر أفضل من الجهاد", // for your notes / meta
-  "series": "عشر ذي الحجة",              // the video title the user gave: top-left label; "" hides it
+  "series": "عشر ذي الحجة",              // top-left label, only when the user gives one; "" hides it
   "outputName": "العمل في العشر",          // final render file name (no .mp4) = the original video's file name; set by new-reel.mjs, used by render.mjs
-  "channel": "general",                  // "general" = القناة العامة (face full screen) · "scientific" = القناة العلمية (face in a framed card + name pill)
+  "channel": "general",                  // "general" = القناة العامة (face full screen) · "scientific" = القناة العلمية (crop of the source's own framed card)
   "source": "media/source.mp4",
   "framing": { "x": 0.5, "y": 0.5, "zoom": 1 },   // crop centre for a landscape source (0..1) + base zoom
   "voiceVolume": 1,                                 // optional
@@ -80,7 +80,7 @@ Types: `shutter` `clock` `typewriter` `hit` `marker` (see style-spec → Sound d
 
 ## channel
 
-`"general"` or `"scientific"` — ask the user every time (project CLAUDE.md → "First question"). The builder deep-merges `lib/theme.json` → `channels.<channel>` over the theme, then the reel's own `theme`. Scientific adds `theme.frame` (card position/size/border, name pill text and font, dot grid) and moves face captions to y 1300 / max width 820 so they stay inside the card. Only the face shots change; scenes stay full screen. A missing `channel` builds as general with a warning.
+`"general"` or `"scientific"` — detected from the video by `new-reel.mjs` (project CLAUDE.md → "Channel"). The builder deep-merges `lib/theme.json` → `channels.<channel>` over the theme, then the reel's own `theme`. Scientific sources already carry the framed card, name pill and dots, so the channel only sets the crop (`framing.x` 0.802, written into the draft by `new-reel.mjs`), `punch: 1` (no zoom punch-ins in `tighten.mjs`) and face captions at y 1300 / max width 820, inside the card. A missing `channel` builds as general with a warning.
 
 ## theme overrides
 

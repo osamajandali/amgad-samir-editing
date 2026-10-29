@@ -4,8 +4,9 @@
 //   node scripts/check.mjs reels/<slug>
 //
 // Filtered out (accepted by design of this toolkit, see CLAUDE.md → "Known check findings"):
-//   - nested_structure_needs_subcomposition / timeline_track_too_dense: the builder deliberately writes one
-//     self-contained index.html instead of one sub-composition per caption. Studio-readability hints only.
+//   - nested_structure_needs_subcomposition / timeline_track_too_dense / composition_file_too_large: the builder
+//     deliberately writes one self-contained index.html instead of one sub-composition per caption.
+//     Studio-readability hints only.
 //   - contrast on the top-left series label: white label + drop shadow over the light marble wall is the
 //     brand look from the reference reel.
 //   - content_overlap inside a caption line: the echo trail is stacked copies of the same words.
@@ -17,7 +18,7 @@ if (!dir) {
   console.error("usage: node scripts/check.mjs reels/<slug>");
   process.exit(1);
 }
-const ACCEPTED = new Set(["nested_structure_needs_subcomposition", "timeline_track_too_dense"]);
+const ACCEPTED = new Set(["nested_structure_needs_subcomposition", "timeline_track_too_dense", "composition_file_too_large"]);
 const r = hf(["check", path.resolve(dir), "--json"], { capture: true, allowFail: true });
 let report;
 try {

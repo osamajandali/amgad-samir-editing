@@ -22,8 +22,12 @@ export function build(reelDirArg, { quiet = false } = {}) {
   const specPath = path.join(reelDir, "reel.json");
   if (!fs.existsSync(specPath)) throw new Error(`No reel.json in ${reelDir}`);
   const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
-  const theme = deepMerge(JSON.parse(fs.readFileSync(path.join(ROOT, "lib/theme.json"), "utf8")), spec.theme || {});
+  const base = JSON.parse(fs.readFileSync(path.join(ROOT, "lib/theme.json"), "utf8"));
+  const channel = spec.channel || "general";
+  if (!base.channels[channel]) throw new Error(`unknown channel "${channel}" (use ${Object.keys(base.channels).join(" or ")})`);
+  const theme = deepMerge(deepMerge(base, base.channels[channel]), spec.theme || {});
   const warnings = [];
+  if (!spec.channel) warnings.push(`reel.json has no "channel" — built as "general" (القناة العامة); set "scientific" for القناة العلمية`);
   const W = theme.width;
   const H = theme.height;
   TATWEEL = theme.tatweelRepeat || 1;
@@ -93,14 +97,21 @@ export function build(reelDirArg, { quiet = false } = {}) {
     sfx.push({ type, at: r3(at), file: def.file, volume: extra.volume ?? def.volume, rate: extra.rate });
   };
 
-  // camera clips
-  html.push(`<div id="cam">`);
+  // camera clips — full screen, or inside the framed card (scientific channel)
+  const F = theme.frame;
+  const camW = F ? F.width - 2 * F.border : W;
+  const camH = F ? F.height - 2 * F.border : H;
+  html.push(F ? `<div id="cam" class="framed"><div class="frame-dots"></div><div class="frame-card"><div class="frame-inner">` : `<div id="cam">`);
   for (const s of segments) {
-    const box = frameBox(src, s, W, H);
+    const box = frameBox(src, s, camW, camH);
     html.push(
-      `  <video id="seg-${s.i}" class="clip" src="${spec.source || "media/source.mp4"}" data-start="${r3(s.start)}" data-duration="${r3(s.end - s.start)}" data-media-start="${r3(s.in)}" data-track-index="0" data-has-audio="true" data-volume="${spec.voiceVolume ?? 1}" playsinline style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></video>`,
+      `  <video id="seg-${s.i}" class="clip" src="${spec.source || "media/source.mp4"}" data-start="${r3(s.start)}" data-duration="${r3(s.end - s.start)}" data-media-start="${r3(s.in)}" data-track-index="0" data-has-audio="true" data-volume="${spec.voiceVolume ?? 1}"${F ? " data-layout-allow-overflow" : ""} playsinline style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></video>`,
     );
   }
+  if (F)
+    html.push(
+      `</div></div><div class="frame-name"><div class="frame-pill"><span data-layout-allow-occlusion>${esc(kashida(F.name))}</span></div><div class="frame-mic">${MIC_SVG}</div></div>`,
+    );
   html.push(`</div>`);
 
   // texture windows (everything that is not the sheikh's face gets the paper treatment)
@@ -381,6 +392,8 @@ function frameBox(src, s, W, H) {
   return { left, top, width, height };
 }
 
+const MIC_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="8.4" y="2" width="7.2" height="12.6" rx="3.6" fill="currentColor" stroke="none"/><path d="M5.6 10.6a6.4 6.4 0 0 0 12.8 0M12 17v4.2M8.2 21.2h7.6"/></svg>`;
+
 function probe(file) {
   if (!fs.existsSync(file)) throw new Error(`source video not found: ${file}`);
   const out = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", file], { encoding: "utf8" });
@@ -499,6 +512,31 @@ function cssVars(t) {
     "--label-top": `${t.topBar.labelTop}px`,
     "--label-size": `${t.topBar.labelSize}px`,
   };
+  const F = t.frame;
+  if (F)
+    Object.assign(v, {
+      "--frame-bg": F.bg,
+      "--frame-glow": F.bgGlow,
+      "--frame-left": `${F.left}px`,
+      "--frame-top": `${F.top}px`,
+      "--frame-w": `${F.width}px`,
+      "--frame-h": `${F.height}px`,
+      "--frame-r": `${F.radius}px`,
+      "--frame-border": `${F.border}px`,
+      "--frame-name-font": `"${F.nameFont}", "${t.fonts.label}"`,
+      "--frame-name-size": `${F.nameSize}px`,
+      "--frame-name-color": F.nameColor,
+      "--pill-top": `${F.pillTop}px`,
+      "--pill-left": `${F.pillLeft}px`,
+      "--pill-right": `${F.pillRight}px`,
+      "--pill-h": `${F.pillHeight}px`,
+      "--mic-size": `${F.micSize}px`,
+      "--dots-right": `${F.dots.right}px`,
+      "--dots-top": `${F.dots.top}px`,
+      "--dots-w": `${F.dots.cols * F.dots.gap}px`,
+      "--dots-h": `${F.dots.rows * (F.dots.gapY ?? F.dots.gap)}px`,
+      "--dots-gap": `${F.dots.gap}px ${F.dots.gapY ?? F.dots.gap}px`,
+    });
   return `:root{${Object.entries(v)
     .map(([k, val]) => `${k}:${val}`)
     .join(";")}}`;

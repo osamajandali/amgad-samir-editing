@@ -11,6 +11,7 @@ A complete worked example: `docs/example-reel.json` (the reference reel rebuilt)
   "slug": "ashr-amal-afdal",            // folder name
   "title": "العمل في العشر أفضل من الجهاد", // for your notes / meta
   "series": "عشر ذي الحجة",              // top-left label; "" hides it
+  "channel": "general",                  // "general" = القناة العامة (face full screen) · "scientific" = القناة العلمية (face in a framed card + name pill)
   "source": "media/source.mp4",
   "framing": { "x": 0.5, "y": 0.5, "zoom": 1 },   // crop centre for a landscape source (0..1) + base zoom
   "voiceVolume": 1,                                 // optional
@@ -75,6 +76,10 @@ A complete worked example: `docs/example-reel.json` (the reference reel rebuilt)
 ## sfx (manual — automatic ones are added for you)
 
 Types: `shutter` `clock` `typewriter` `hit` `marker` (see style-spec → Sound design). Fields: `at` (source s), optional `volume`, `dur` (stretch, marker only). Automatic: shutter on each image, typewriter on each paper word, marker on each card highlight (switch off globally with `theme.autoSfx`).
+
+## channel
+
+`"general"` or `"scientific"` — ask the user every time (project CLAUDE.md → "First question"). The builder deep-merges `lib/theme.json` → `channels.<channel>` over the theme, then the reel's own `theme`. Scientific adds `theme.frame` (card position/size/border, name pill text and font, dot grid) and moves face captions to y 1300 / max width 820 so they stay inside the card. Only the face shots change; scenes stay full screen. A missing `channel` builds as general with a warning.
 
 ## theme overrides
 

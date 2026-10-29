@@ -2,6 +2,7 @@
   "slug": "test-ashr",
   "title": "العمل في العشر أفضل من الجهاد",
   "series": "عشر ذي الحجة",
+  "channel": "general",
   "source": "media/source.mp4",
   "framing": {"x": 0.5, "y": 0.5, "zoom": 1},
   "segments": [

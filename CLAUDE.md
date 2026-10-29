@@ -2,6 +2,17 @@
 
 This folder turns raw videos of Sheikh Amjad Samir (أمجد سمير) into vertical reels in one fixed house style, rendered with **HyperFrames** (HTML → video). The person using it is not necessarily technical: they drop a video, you do the editing, they generate the b-roll images you ask for and approve the result.
 
+## First question for every new video: which channel?
+
+When the user drops a video to edit (a trimmed reel or a long lecture), **before doing anything else ask: is this for القناة العامة or القناة العلمية?** Don't guess from the file name or content. The answer goes into `reel.json` as `"channel"`:
+
+| Channel | `channel` | Look |
+| --- | --- | --- |
+| القناة العامة (general) | `"general"` | the house style as is: the Sheikh's face full screen |
+| القناة العلمية (scientific) | `"scientific"` | same style, but the Sheikh's face sits in a thin gold-framed rounded card on near-black brown, with a «الشيخ / أمجد سمير» name pill and mic icon under it (reference: `library/reference-video/scientific-reel.mp4`, still: `docs/style-frames/scientific-channel-frame.jpg`). B-roll, paper and card scenes stay full screen. |
+
+Values live in `lib/theme.json` → `channels`; `node scripts/new-reel.mjs … --channel general|scientific` writes it into the draft.
+
 ## What the user will ask, and which skill to load
 
 | Request | Skill |
@@ -35,13 +46,13 @@ index.html ──hf.mjs render──▶ reels/<slug>/renders/<slug>.mp4
 | `lib/` | the style engine (theme, css, runtime, image style) |
 | `brand/` | logo (white/brown SVG), fonts (Arsenica Bold/Regular, KA Typical Naskh) |
 | `library/` | treated SFX (+ raw), textures (grunge, grit video), reference b-roll images, reference reel video, overlay example |
-| `docs/` | style explainer transcript (Arabic), `style-frames/` reference stills (AE screenshots, example reel, toolkit output), `example-reel.json` |
+| `docs/` | style explainer transcript (Arabic), `style-frames/` reference stills (incl. `scientific-channel-frame.jpg`) (AE screenshots, example reel, toolkit output), `example-reel.json` |
 | `reels/test-ashr/` | the reference reel rebuilt with this toolkit (source is the blurred finished reel). Safe to delete; keep `docs/example-reel.json`. |
 
 ## Commands (run from this folder)
 
 ```bash
-node scripts/new-reel.mjs "<video>" --slug <slug> --series "<label>" [--in t --out t] [--transcript sources/<n>/transcript.json]
+node scripts/new-reel.mjs "<video>" --slug <slug> --channel general|scientific --series "<label>" [--in t --out t] [--transcript sources/<n>/transcript.json]
 node scripts/transcribe-long.mjs "<long video>" --name <name>
 node scripts/tighten.mjs reels/<slug> [--gap 0.45] [--punch 1.12]
 node scripts/build.mjs reels/<slug>
@@ -55,7 +66,7 @@ Environment: macOS, `ffmpeg`/`ffprobe` from Homebrew, Node 20 default + Node 24 
 
 ## Known check findings (accepted, filtered by `scripts/check.mjs`)
 
-- `nested_structure_needs_subcomposition`, `timeline_track_too_dense` — the builder writes one self-contained `index.html` on purpose; these are Studio readability hints, renders are unaffected.
+- `nested_structure_needs_subcomposition`, `timeline_track_too_dense`, `composition_file_too_large` — the builder writes one self-contained `index.html` on purpose; these are Studio readability hints, renders are unaffected.
 - `content_overlap` inside `#cap-N-pos` — the echo trail is stacked copies of the same words.
 - `contrast_aa_failure` on the series label (`<b>` words) — white label with shadow over the light marble wall is the brand look.
 

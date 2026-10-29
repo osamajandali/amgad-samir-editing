@@ -5,6 +5,10 @@ description: Turn a full lecture/lesson/podcast of Sheikh Amjad Samir into sever
 
 # Reels from a long video
 
+## 0. Ask the channel
+
+Before anything else ask the user: **القناة العامة ولا القناة العلمية؟** All reels cut from this video go to that channel (pass `--channel general|scientific` to every `new-reel.mjs` call below). See the project CLAUDE.md → "First question".
+
 ## 1. Transcribe once
 
 ```bash
@@ -30,7 +34,7 @@ Write `sources/<name>/CANDIDATES.md`: for each candidate — a working Arabic ti
 For each approved candidate:
 
 ```bash
-node scripts/new-reel.mjs "<original video>" --slug <slug> --series "<label>" --in <in> --out <out> --transcript sources/<name>/transcript.json
+node scripts/new-reel.mjs "<original video>" --slug <slug> --channel general|scientific --series "<label>" --in <in> --out <out> --transcript sources/<name>/transcript.json
 ```
 
 `--transcript` reuses the long transcript (fast). If the timings look off at the edges, drop the flag to re-transcribe just that clip. Then follow the **`edit-reel`** skill from step 2 for each reel. Do them one at a time and show each to the user; produce all image-prompt files and tell the user where every image goes (`reels/<slug>/images/`, one folder per reel).

@@ -13,12 +13,14 @@ Run everything from the project root. All commands work on the user's default No
 
 If the user names a reel that already exists in `reels/`, skip to the step their request touches (edit `reel.json` → rebuild → check → snapshot). Don't re-create it.
 
-## 1. Create the reel
+## 1. Ask the channel, then create the reel
+
+**First message to the user, before running anything: «القناة العامة ولا القناة العلمية؟»** (general or scientific channel). Ask it every time, even when everything else is clear — the answer changes how the Sheikh's face is framed (see the project CLAUDE.md → "First question"). Ask for the series label in the same message if you need it.
 
 ```bash
-node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> --series "<series label in Arabic>"
+node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> --channel general|scientific --series "<series label in Arabic>"
 # a range of a longer video:
-node scripts/new-reel.mjs "<video>" --slug <slug> --series "…" --in 12:30.5 --out 13:41 [--transcript sources/<name>/transcript.json]
+node scripts/new-reel.mjs "<video>" --slug <slug> --channel … --series "…" --in 12:30.5 --out 13:41 [--transcript sources/<name>/transcript.json]
 ```
 
 - Ask for the **series label** (top-left text, e.g. «عشر ذي الحجة») if the user didn't give it and it isn't obvious from the folder/file name — it's on every frame. `--series ""` hides it.
@@ -27,7 +29,7 @@ node scripts/new-reel.mjs "<video>" --slug <slug> --series "…" --in 12:30.5 --
 
 ## 2. Watch before you edit
 
-Look at the footage before deciding anything: `node scripts/hf.mjs snapshot reels/<slug> --frames 8 --describe false` and read `transcript.json` / the draft captions. Note where the sheikh is in the frame (for a landscape source set `framing.x`/`y` so his face is centred with headroom; check the logo/label don't cover his head) and how the speech is structured.
+Look at the footage before deciding anything: `node scripts/hf.mjs snapshot reels/<slug> --frames 8 --describe false` and read `transcript.json` / the draft captions. Note where the sheikh is in the frame (for a landscape source set `framing.x`/`y` so his face is centred with headroom; check the logo/label don't cover his head). On the **scientific** channel the face is cropped into the framed card (896×1096 inside the border), so set `framing.y` (usually 0.35–0.45) so his head sits in the upper half of the card with a little headroom and the captions (y 1300) fall on his chest, like `docs/style-frames/scientific-channel-frame.jpg` and how the speech is structured.
 
 ## 3. Tighten (jump cuts)
 

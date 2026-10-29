@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Create a new reel project from a video (an already-trimmed reel, or a range of a long video).
 //
-//   node scripts/new-reel.mjs <video> --slug <slug> [--series "عشر ذي الحجة"] [--title "..."]
+//   node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific [--series "عشر ذي الحجة"] [--title "..."]
 //                             [--in 12:30 --out 13:42]          # cut a range out of a long video
 //                             [--transcript sources/<name>/transcript.json]  # reuse a long-video transcript
 //                             [--model large-v3] [--no-transcribe] [--force]
@@ -18,7 +18,12 @@ import { build } from "./build.mjs";
 const a = args(process.argv.slice(2));
 const video = a._[0];
 if (!video || !fs.existsSync(video)) {
-  console.error("usage: node scripts/new-reel.mjs <video> --slug <slug> [--series ...] [--in t --out t] [--transcript file]");
+  console.error("usage: node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific [--series ...] [--in t --out t] [--transcript file]");
+  process.exit(1);
+}
+const channel = a.channel || "general";
+if (!["general", "scientific"].includes(channel)) {
+  console.error(`--channel must be "general" (القناة العامة) or "scientific" (القناة العلمية), got "${channel}"`);
   process.exit(1);
 }
 const tIn = parseTime(a.in) ?? 0;
@@ -101,6 +106,7 @@ const reel = {
   slug,
   title: a.title || "",
   series: a.series ?? "",
+  channel,
   source: "media/source.mp4",
   origin: { file: path.resolve(video), in: tIn, out: tOut ?? info.duration },
   sourceInfo: { width: src.width, height: src.height, duration: +src.duration.toFixed(3) },

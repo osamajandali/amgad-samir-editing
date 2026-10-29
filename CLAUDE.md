@@ -2,16 +2,22 @@
 
 This folder turns raw videos of Sheikh Amjad Samir (أمجد سمير) into vertical reels in one fixed house style, rendered with **HyperFrames** (HTML → video). The person using it is not necessarily technical: they drop a video, you do the editing, they generate the b-roll images you ask for and approve the result.
 
+## First question: the title only (the channel comes from the video)
+
+When the user drops a video to edit (a trimmed reel or a long lecture), **before running anything ask one question: the video's title** — and nothing else (never ask the channel). Ask it with the `AskUserQuestion` tool (the question window), not in chat text: question «إيه عنوان الفيديو؟ (اكتبه في خانة Other)», header `العنوان`, options `بدون عنوان` (→ no label) and `سأكتبه` (→ ask again in the window if they pick it without typing). The user types the real title in **Other**. Don't offer a title guessed from the file name or content.
+
+The title is the series label at the top-left of every frame (`reel.json` `"series"`, `--series "…"`, e.g. «ربع المهلكات ٣»; it may carry a tatweel). `بدون عنوان` → leave `--series` out and the label stays hidden. For a long video, ask the title for every reel you cut from it (one question per reel, same window).
+
 ## Channel: read it from the video, don't ask
 
-When the user drops a video to edit (a trimmed reel or a long lecture), **don't ask anything up front** — no channel question, no title question. The channel shows in the video itself:
+The channel shows in the video itself:
 
 - **القناة العلمية**: a landscape frame with a book page on the left and, on the right, the Sheikh in a gold-framed card with the «الشيخ / أمجد سمير» pill, mic icon and dots burned in.
 - **القناة العامة**: anything else (the Sheikh's face filling the frame).
 
 `new-reel.mjs` detects it by matching the burned-in name pill against `library/scientific-pill.png` and prints `→ channel: … detected — name-pill match 0.99`. Look at a frame of the video yourself too; if what you see disagrees with the detection, pass `--channel general|scientific` to override. Tell the user in one line which channel you used.
 
-The series label at the top-left (`reel.json` `"series"`) is only set when the user gives one (`--series "…"`); otherwise it stays empty. The channel goes into `reel.json` as `"channel"`:
+The channel goes into `reel.json` as `"channel"`:
 
 | Channel | `channel` | Look |
 | --- | --- | --- |

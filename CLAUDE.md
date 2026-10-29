@@ -85,6 +85,7 @@ Anything else `check.mjs` prints is real: fix it.
 ## Working rules
 
 - Show the user progress in plain language; they care about the reel, not the code.
+- When a reel's draft is ready (built, `check.mjs` clean, snapshots look right), **open the HyperFrames preview** (`node scripts/hf.mjs preview reels/<slug> --background`) so people can review it — open the printed URL in the Browser pane when the app has one and give the user the link. Keep it running through the review rounds. **When you finish** (final rendered, or the user stops work on the reel), **close it**: `node scripts/hf.mjs preview reels/<slug> --stop`, and close the browser tab you opened.
 - Ask before rendering a final (`--quality delivery`); drafts (`--quality draft`) are fine to make for your own checks.
 - Hadith/Quran text on screen must be exact — verify from a reliable source and tell the user to double-check religious text before publishing.
 - Every time a reel has b-roll, end your message with where the images go: `reels/<slug>/images/<id>.png` as listed in `reels/<slug>/IMAGE_PROMPTS.md`.

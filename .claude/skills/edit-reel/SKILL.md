@@ -72,11 +72,15 @@ If the reel has b-roll, `reels/<slug>/IMAGE_PROMPTS.md` lists every image with i
 
 Until then the reel shows labelled placeholders, so they can already review timing in the preview. When they say the images are in: rebuild (the build output's `missingImages` must be 0), snapshot each image moment, and check the picture works with the caption on it (caption over a busy/bright area → nudge that scene's text with caption `y`, or ask for a regenerate with "calmer lower-middle area").
 
-## 8. Preview, then render
+## 8. Open the preview for review, then render
+
+**As soon as the draft passes the checks in step 6, open the HyperFrames preview so the user (and whoever reviews with them) can watch it** — don't wait for the images or for them to ask:
 
 ```bash
-node scripts/hf.mjs preview reels/<slug> --background     # opens Studio; hand the user the printed URL (with #project/<slug>)
+node scripts/hf.mjs preview reels/<slug> --background     # opens Studio; prints the URL (with #project/<slug>)
 ```
+
+Open that URL in the Browser pane when the app has one, and always give the user the link too. Leave it running while they review: rebuilds after their notes and after the images come in show up in the same preview, so you don't restart it per change.
 
 The user can scrub and tweak in Studio, but **edits made in Studio's canvas are overwritten by the next build** — tell them to ask you for changes instead (or to make the change, then tell you, so you port it into `reel.json`). Render only after they approve:
 
@@ -84,7 +88,9 @@ The user can scrub and tweak in Studio, but **edits made in Studio's canvas are 
 node scripts/render.mjs reels/<slug>            # → reels/<slug>/renders/<original video name>.mp4
 ```
 
-The final file is named after the original video file (`reel.json` `outputName`), so the user can match it to their footage — never pass your own `--output`. Drafts for your own checks: `node scripts/render.mjs reels/<slug> --draft` (`<name> (draft).mp4`). (~1 s of render per second of reel on this Mac.) Stop the preview afterwards: `node scripts/hf.mjs preview reels/<slug> --stop`. Give the user the render path.
+The final file is named after the original video file (`reel.json` `outputName`), so the user can match it to their footage — never pass your own `--output`. Drafts for your own checks: `node scripts/render.mjs reels/<slug> --draft` (`<name> (draft).mp4`). (~1 s of render per second of reel on this Mac.) Give the user the render path.
+
+**When you finish, close the preview**: `node scripts/hf.mjs preview reels/<slug> --stop` (and close its Browser pane tab if you opened one). "Finished" = the final is rendered, or the user ends the work on this reel for now. Don't leave previews running between reels; when cutting several reels from one lecture, stop each reel's preview before opening the next one.
 
 ## Changing things later
 

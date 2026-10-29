@@ -39,6 +39,6 @@ node scripts/new-reel.mjs "<original video>" --slug <slug> --in <in> --out <out>
 
 The final renders are named after the long video's file: the first reel gets `<name>.mp4`, the next ones `<name> - 2.mp4`, `<name> - 3.mp4`… (`outputName` in each `reel.json`; rename it there if the user wants another name).
 
-`--transcript` reuses the long transcript (fast). If the timings look off at the edges, drop the flag to re-transcribe just that clip. Then follow the **`edit-reel`** skill from step 2 for each reel. Do them one at a time and show each to the user; produce all image-prompt files and tell the user where every image goes (`reels/<slug>/images/`, one folder per reel).
+`--transcript` reuses the long transcript (fast). If the timings look off at the edges, drop the flag to re-transcribe just that clip. Then follow the **`edit-reel`** skill from step 2 for each reel. Do them one at a time and show each to the user in its HyperFrames preview (`edit-reel` step 8), stopping that reel's preview before opening the next one; produce all image-prompt files and tell the user where every image goes (`reels/<slug>/images/`, one folder per reel).
 
 Keep `sources/<name>/CANDIDATES.md` updated with which candidates became which reel slug.

@@ -4,7 +4,16 @@ This folder turns raw videos of Sheikh Amjad Samir (أمجد سمير) into vert
 
 ## First questions for every new video: channel and title
 
-When the user drops a video to edit (a trimmed reel or a long lecture), **before doing anything else ask, in one message: is this for القناة العامة or القناة العلمية, and what is the video's title?** («القناة العامة ولا القناة العلمية؟ وإيه عنوان الفيديو؟»). Don't guess either from the file name or content. The title is the text shown at the top-left of every frame (`reel.json` `"series"`, e.g. «ربع المهلكات ٣»); for a long video ask it for every reel you cut from it. The channel goes into `reel.json` as `"channel"`:
+When the user drops a video to edit (a trimmed reel or a long lecture), **before doing anything else ask two questions: which channel (القناة العامة or القناة العلمية) and what the video's title is.** Don't guess either from the file name or content.
+
+**Ask them with the `AskUserQuestion` tool (the question window), not in chat text, as two separate questions in one call:**
+
+1. **Channel** — question «القناة العامة ولا القناة العلمية؟», header `القناة`, options `القناة العامة` and `القناة العلمية` (no recommendation, no default).
+2. **Title** — question «إيه عنوان الفيديو؟ (اكتبه في خانة Other)», header `العنوان`, options `بدون عنوان` (→ `--series ""`) and `سأكتبه` (→ ask again in the window with the same title question if they pick it without typing). The user types the real title in **Other**. Don't offer a title guessed from the file name or content.
+
+Run nothing until both are answered.
+
+The title is the text shown at the top-left of every frame (`reel.json` `"series"`, e.g. «ربع المهلكات ٣»); for a long video ask the channel once and the title for every reel you cut from it (one title question per reel, same window). The channel goes into `reel.json` as `"channel"`:
 
 | Channel | `channel` | Look |
 | --- | --- | --- |

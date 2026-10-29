@@ -15,7 +15,7 @@ If the user names a reel that already exists in `reels/`, skip to the step their
 
 ## 1. Ask the channel and the title, then create the reel
 
-**First message to the user, before running anything: «القناة العامة ولا القناة العلمية؟ وإيه عنوان الفيديو؟»** (general or scientific channel, and the video's title). Ask both every time, even when everything else seems clear — the channel changes how the Sheikh's face is framed, and the title is the text at the top-left of every frame (see the project CLAUDE.md → "First questions"). Don't take the title from the file name; if the user says there is none, pass `--series ""`.
+**Before running anything, ask the channel and the title** — every time, even when everything else seems clear: the channel changes how the Sheikh's face is framed, and the title is the text at the top-left of every frame. Use the question window exactly as described in the project CLAUDE.md → "First questions": one `AskUserQuestion` call with two separate questions (القناة: العامة / العلمية · العنوان: typed in Other, or `بدون عنوان` → `--series ""`).
 
 ```bash
 node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> --channel general|scientific --series "<title in Arabic>"

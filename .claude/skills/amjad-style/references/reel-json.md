@@ -10,7 +10,8 @@ A complete worked example: `docs/example-reel.json` (the reference reel rebuilt)
 {
   "slug": "ashr-amal-afdal",            // folder name
   "title": "العمل في العشر أفضل من الجهاد", // for your notes / meta
-  "series": "عشر ذي الحجة",              // top-left label; "" hides it
+  "series": "عشر ذي الحجة",              // the video title the user gave: top-left label; "" hides it
+  "outputName": "العمل في العشر",          // final render file name (no .mp4) = the original video's file name; set by new-reel.mjs, used by render.mjs
   "channel": "general",                  // "general" = القناة العامة (face full screen) · "scientific" = القناة العلمية (face in a framed card + name pill)
   "source": "media/source.mp4",
   "framing": { "x": 0.5, "y": 0.5, "zoom": 1 },   // crop centre for a landscape source (0..1) + base zoom

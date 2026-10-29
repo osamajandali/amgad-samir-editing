@@ -13,17 +13,18 @@ Run everything from the project root. All commands work on the user's default No
 
 If the user names a reel that already exists in `reels/`, skip to the step their request touches (edit `reel.json` → rebuild → check → snapshot). Don't re-create it.
 
-## 1. Ask the channel, then create the reel
+## 1. Ask the channel and the title, then create the reel
 
-**First message to the user, before running anything: «القناة العامة ولا القناة العلمية؟»** (general or scientific channel). Ask it every time, even when everything else is clear — the answer changes how the Sheikh's face is framed (see the project CLAUDE.md → "First question"). Ask for the series label in the same message if you need it.
+**First message to the user, before running anything: «القناة العامة ولا القناة العلمية؟ وإيه عنوان الفيديو؟»** (general or scientific channel, and the video's title). Ask both every time, even when everything else seems clear — the channel changes how the Sheikh's face is framed, and the title is the text at the top-left of every frame (see the project CLAUDE.md → "First questions"). Don't take the title from the file name; if the user says there is none, pass `--series ""`.
 
 ```bash
-node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> --channel general|scientific --series "<series label in Arabic>"
+node scripts/new-reel.mjs "<video path>" --slug <short-latin-slug> --channel general|scientific --series "<title in Arabic>"
 # a range of a longer video:
 node scripts/new-reel.mjs "<video>" --slug <slug> --channel … --series "…" --in 12:30.5 --out 13:41 [--transcript sources/<name>/transcript.json]
 ```
 
-- Ask for the **series label** (top-left text, e.g. «عشر ذي الحجة») if the user didn't give it and it isn't obvious from the folder/file name — it's on every frame. `--series ""` hides it.
+- `--series` is the **title** the user gave (top-left text, e.g. «ربع المهلكات ٣»); it may carry a tatweel. `--series ""` hides it. The script refuses to run without `--channel` and `--series`.
+- It also records `outputName` = the video's file name, so the final render matches the original file (see step 8).
 - This normalises the video to `media/source.mp4` (30 fps, −14 LUFS), runs Whisper large-v3 in Arabic (~1–2 min per minute of audio; first run downloads the model), drafts `reel.json`, and builds once.
 - The slug must be latin-safe (`ashr-amal-afdal`), the title can be Arabic.
 
@@ -79,10 +80,10 @@ node scripts/hf.mjs preview reels/<slug> --background     # opens Studio; hand t
 The user can scrub and tweak in Studio, but **edits made in Studio's canvas are overwritten by the next build** — tell them to ask you for changes instead (or to make the change, then tell you, so you port it into `reel.json`). Render only after they approve:
 
 ```bash
-node scripts/hf.mjs render reels/<slug> --fps 30 --quality delivery --output reels/<slug>/renders/<slug>.mp4
+node scripts/render.mjs reels/<slug>            # → reels/<slug>/renders/<original video name>.mp4
 ```
 
-(~1 s of render per second of reel on this Mac.) Stop the preview afterwards: `node scripts/hf.mjs preview reels/<slug> --stop`. Give the user the render path.
+The final file is named after the original video file (`reel.json` `outputName`), so the user can match it to their footage — never pass your own `--output`. Drafts for your own checks: `node scripts/render.mjs reels/<slug> --draft` (`<name> (draft).mp4`). (~1 s of render per second of reel on this Mac.) Stop the preview afterwards: `node scripts/hf.mjs preview reels/<slug> --stop`. Give the user the render path.
 
 ## Changing things later
 

@@ -7,7 +7,7 @@ description: Turn a full lecture/lesson/podcast of Sheikh Amjad Samir into sever
 
 ## 0. Ask the channel
 
-Before anything else ask the user: **القناة العامة ولا القناة العلمية؟** All reels cut from this video go to that channel (pass `--channel general|scientific` to every `new-reel.mjs` call below). See the project CLAUDE.md → "First question".
+Before anything else ask the user: **القناة العامة ولا القناة العلمية؟** All reels cut from this video go to that channel (pass `--channel general|scientific` to every `new-reel.mjs` call below). See the project CLAUDE.md → "First questions". Each reel's **title** is asked when the user picks the candidates (step 2).
 
 ## 1. Transcribe once
 
@@ -27,15 +27,17 @@ Read `transcript.txt` end to end (in chunks for long files). A good reel moment:
 - Has at least one concrete moment that can carry a b-roll, paper or hadith-card scene.
 - Avoid moments that depend on a slide/whiteboard, a Q&A voice the mic didn't catch, or sensitive rulings the sheikh qualifies later in the lecture (if the qualification is later, include it or skip the moment).
 
-Write `sources/<name>/CANDIDATES.md`: for each candidate — a working Arabic title, `in`/`out` times (start a breath before the first word, end after the last), length, the hook line and the closing line quoted, why it works, and the scene idea. Rank them. Present the list to the user and **let them choose** which to make (and the series label) before cutting anything.
+Write `sources/<name>/CANDIDATES.md`: for each candidate — a working Arabic title, `in`/`out` times (start a breath before the first word, end after the last), length, the hook line and the closing line quoted, why it works, and the scene idea. Rank them. Present the list to the user and **let them choose** which to make, and **ask the title for each chosen reel** («إيه عنوان كل فيديو؟» — your working titles are only suggestions), before cutting anything.
 
 ## 3. Make each chosen reel
 
 For each approved candidate:
 
 ```bash
-node scripts/new-reel.mjs "<original video>" --slug <slug> --channel general|scientific --series "<label>" --in <in> --out <out> --transcript sources/<name>/transcript.json
+node scripts/new-reel.mjs "<original video>" --slug <slug> --channel general|scientific --series "<title>" --in <in> --out <out> --transcript sources/<name>/transcript.json
 ```
+
+The final renders are named after the long video's file: the first reel gets `<name>.mp4`, the next ones `<name> - 2.mp4`, `<name> - 3.mp4`… (`outputName` in each `reel.json`; rename it there if the user wants another name).
 
 `--transcript` reuses the long transcript (fast). If the timings look off at the edges, drop the flag to re-transcribe just that clip. Then follow the **`edit-reel`** skill from step 2 for each reel. Do them one at a time and show each to the user; produce all image-prompt files and tell the user where every image goes (`reels/<slug>/images/`, one folder per reel).
 

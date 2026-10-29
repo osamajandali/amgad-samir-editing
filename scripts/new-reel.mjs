@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Create a new reel project from a video (an already-trimmed reel, or a range of a long video).
 //
-//   node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific [--series "عشر ذي الحجة"] [--title "..."]
+//   node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific --series "عشر ذي الحجة" [--title "..."]
 //                             [--in 12:30 --out 13:42]          # cut a range out of a long video
 //                             [--transcript sources/<name>/transcript.json]  # reuse a long-video transcript
 //                             [--model large-v3] [--no-transcribe] [--force]
 //
 // Produces reels/<slug>/ : media/source.mp4 (H.264, 30fps, loudness-normalised), transcript.json,
 // a first-draft reel.json (auto-chunked 3–4 word captions, no scenes yet), index.html, images/.
+// --channel and --series (the title shown at the top of the video; "" hides it) are required: ask the user.
+// The final render is named after the video file ("outputName"; "<name> - 2" for a second reel cut from it).
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, HF, hf, run, parseTime, probe, args, slugify } from "./lib/env.mjs";
@@ -18,12 +20,16 @@ import { build } from "./build.mjs";
 const a = args(process.argv.slice(2));
 const video = a._[0];
 if (!video || !fs.existsSync(video)) {
-  console.error("usage: node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific [--series ...] [--in t --out t] [--transcript file]");
+  console.error('usage: node scripts/new-reel.mjs <video> --slug <slug> --channel general|scientific --series "<title>" [--in t --out t] [--transcript file]');
   process.exit(1);
 }
-const channel = a.channel || "general";
+if (a.series === undefined || a.series === true) {
+  console.error('--series is required: the video title shown at the top (ask the user; --series "" hides it)');
+  process.exit(1);
+}
+const channel = a.channel;
 if (!["general", "scientific"].includes(channel)) {
-  console.error(`--channel must be "general" (القناة العامة) or "scientific" (القناة العلمية), got "${channel}"`);
+  console.error(`--channel is required (ask the user): "general" (القناة العامة) or "scientific" (القناة العلمية)${channel ? `, got "${channel}"` : ""}`);
   process.exit(1);
 }
 const tIn = parseTime(a.in) ?? 0;
@@ -78,7 +84,7 @@ const pkg = {
   scripts: {
     dev: `npx --yes ${HF} preview`,
     check: `npx --yes ${HF} check`,
-    render: `npx --yes ${HF} render --fps 30 --quality delivery --output renders/${slug}.mp4`,
+    render: "node ../../scripts/render.mjs .",
   },
 };
 fs.writeFileSync(path.join(reelDir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
@@ -104,9 +110,10 @@ fs.writeFileSync(
 // 4. first-draft reel.json
 const reel = {
   slug,
-  title: a.title || "",
-  series: a.series ?? "",
+  title: a.title || a.series,
+  series: a.series,
   channel,
+  outputName: outputName(video),
   source: "media/source.mp4",
   origin: { file: path.resolve(video), in: tIn, out: tOut ?? info.duration },
   sourceInfo: { width: src.width, height: src.height, duration: +src.duration.toFixed(3) },
@@ -122,3 +129,16 @@ console.log(`→ draft reel.json: ${reel.captions.length} captions`);
 
 build(reelDir);
 console.log(`\nDone: reels/${slug}/  (source ${src.width}x${src.height}, ${src.duration.toFixed(1)}s)`);
+
+// the final render is named after the original video file; a second reel cut from the same file gets " - 2", …
+function outputName(video) {
+  const base = path.parse(video).name;
+  const src = path.resolve(video);
+  let n = 1;
+  for (const d of fs.readdirSync(path.join(ROOT, "reels"))) {
+    if (d === slug) continue;
+    const f = path.join(ROOT, "reels", d, "reel.json");
+    if (fs.existsSync(f) && JSON.parse(fs.readFileSync(f, "utf8")).origin?.file === src) n++;
+  }
+  return n === 1 ? base : `${base.trimEnd()} - ${n}`;
+}

@@ -100,6 +100,7 @@ Anything else `check.mjs` prints is real: fix it.
 ## Team feedback log (rules learned from review — keep following them)
 
 - **Title box**: the cream square behind the series label is plain, no texture (`lib/reel.css` `.label-sq`).
+- **No text over text**: a caption never fades out over the next one — when the next caption starts before the fade would finish, the builder hard-cuts instead (`build.mjs`, `theme.chunkOut`). Don't work around it with manual `end` times.
 - **Jump cuts**: no tiny cuts or zoom flicker. Shots ≥ 2 s, a cut removes ≥ 0.45 s, zoom alternates only across real cuts (`scripts/tighten.mjs`, warnings in `build.mjs`).
 - **Tatweel**: one visible tatweel in most captions, like the reference reel — not a few per reel (`arabic-captions.md` §4, warnings in `build.mjs`).
 - **One line per caption**: no two-line captions, the closing verse/question included — split into two captions instead.

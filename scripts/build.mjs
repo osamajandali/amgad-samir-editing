@@ -245,6 +245,9 @@ export function build(reelDirArg, { quiet = false } = {}) {
     const next = chunks[k + 1];
     if (next && next.start - c.end < 0.6) c.end = next.start; // continuous speech: hold until the next caption
     if (next && c.end > next.start) c.end = next.start;
+    // never text over text (team rule): a caption only fades out when the fade ends before the next one starts;
+    // otherwise it hard-cuts at the next caption
+    if (next && next.start - c.end < theme.chunkOut.dur) c.src = { ...c.src, cut: true };
     // never let a caption fade across a picture cut (face <-> b-roll): hard-cut it at the boundary
     const b = boundaries.find((x) => x > c.start + 0.05 && x <= c.end + theme.chunkOut.dur + 1e-3);
     if (b != null) {

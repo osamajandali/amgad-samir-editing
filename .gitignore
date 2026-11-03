@@ -1,8 +1,7 @@
 .DS_Store
-reels/*/media/
-reels/*/renders/
-reels/*/assets/
-reels/*/.hyperframes/
+# Each reel is its own project, made locally from a video — not part of the toolkit
+reels/*
+!reels/.gitkeep
 sources/*/audio.wav
 node_modules/
 
@@ -12,9 +11,7 @@ renders/
 .thumbnails/
 .waveform-cache/
 
-# Never share: licensed fonts and Amjad's videos
-*.ttf
-*.otf
-*.woff
-*.woff2
+# Amjad's videos stay out of the repo
 library/reference-video/
+
+.expect/

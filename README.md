@@ -20,4 +20,4 @@ macOS with `ffmpeg` (Homebrew) and Node.js 22+ available through nvm (Node 24 is
 
 - The Arsenica font files are **trial** versions — check the license before publishing commercially.
 - Always double-check Quran/hadith text on screen before posting.
-- `reels/test-ashr/` is the reference reel rebuilt with this toolkit (its source is the blurred finished reel) — useful as a demo, safe to delete.
+- `reels/` is git-ignored: each reel is a local project you make from a video with `scripts/new-reel.mjs`. A full example `reel.json` is in `docs/example-reel.json`.

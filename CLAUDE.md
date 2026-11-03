@@ -55,14 +55,13 @@ index.html ──render.mjs──▶ reels/<slug>/renders/<original video name>.
 
 | Path | What |
 | --- | --- |
-| `reels/<slug>/` | one HyperFrames project per reel: `reel.json`, `transcript.json`, `media/`, `images/` (user's b-roll), `IMAGE_PROMPTS.md`, `renders/`, generated `index.html` + `assets/` |
+| `reels/<slug>/` | one HyperFrames project per reel, local only (`reels/` is git-ignored; anyone with the toolkit makes their own): `reel.json`, `transcript.json`, `media/`, `images/` (user's b-roll), `IMAGE_PROMPTS.md`, `renders/`, generated `index.html` + `assets/` |
 | `sources/<name>/` | long-video transcripts (`transcript.txt` to read, `CANDIDATES.md` you write) |
 | `scripts/` | `new-reel.mjs`, `transcribe-long.mjs`, `tighten.mjs`, `build.mjs`, `check.mjs`, `render.mjs`, `hf.mjs` (pinned HyperFrames CLI) |
 | `lib/` | the style engine (theme, css, runtime, image style) |
 | `brand/` | logo (white/brown SVG), fonts (Arsenica Bold/Regular, KA Typical Naskh) |
 | `library/` | treated SFX (+ raw), textures (grunge, grit video), reference b-roll images, reference reel video, overlay example, `scientific-pill.png` (channel detection template) |
 | `docs/` | style explainer transcript (Arabic), `style-frames/` reference stills (incl. `scientific-channel-frame.jpg`) (AE screenshots, example reel, toolkit output), `example-reel.json` |
-| `reels/test-ashr/` | the reference reel rebuilt with this toolkit (source is the blurred finished reel). Safe to delete; keep `docs/example-reel.json`. |
 
 ## Commands (run from this folder)
 
@@ -95,7 +94,7 @@ Anything else `check.mjs` prints is real: fix it.
 - Ask before rendering a final (`--quality delivery`); drafts (`--quality draft`) are fine to make for your own checks.
 - Hadith/Quran text on screen must be exact — verify from a reliable source and tell the user to double-check religious text before publishing.
 - Every time a reel has b-roll, end your message with where the images go: `reels/<slug>/images/<id>.png` as listed in `reels/<slug>/IMAGE_PROMPTS.md`.
-- Never upload, publish or share the font files or the user's videos anywhere.
+- The brand fonts (`brand/fonts/`) are committed to this private repo so the toolkit works on any machine. Never upload, publish or share them, or the user's videos, anywhere else. Videos (sources, `library/reference-video/`) never go into git.
 
 ## Team feedback log (rules learned from review — keep following them)
 

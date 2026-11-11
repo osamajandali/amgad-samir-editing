@@ -25,5 +25,5 @@ console.log(`\nDone: ${file}`);
 
 function outputName(spec) {
   const name = spec.outputName || (spec.origin?.file && path.parse(spec.origin.file).name) || spec.slug;
-  return name.replace(/[/:]/g, "-");
+  return name.replace(/[/\\:*?"<>|]/g, "-");
 }

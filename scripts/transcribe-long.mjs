@@ -9,7 +9,7 @@
 //   transcript.txt   readable lines "[mm:ss.s → mm:ss.s] text", split on pauses — read this to find reels
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, hf, run, probe, args, slugify, fmtTime } from "./lib/env.mjs";
+import { ROOT, run, transcribe, probe, args, slugify, fmtTime } from "./lib/env.mjs";
 
 const a = args(process.argv.slice(2));
 const video = a._[0];
@@ -28,7 +28,7 @@ const wav = path.join(dir, "audio.wav");
 console.log(`→ extracting audio (${fmtTime(info.duration)})`);
 run("ffmpeg", ["-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav]);
 console.log(`→ transcribing with whisper ${a.model || "large-v3"} (Arabic). Long lectures take a while…`);
-hf(["transcribe", wav, "--engine", "whisper", "--model", a.model || "large-v3", "--language", "ar", "--dir", dir]);
+transcribe(wav, dir, { model: a.model || "large-v3" });
 fs.rmSync(wav, { force: true });
 
 const words = JSON.parse(fs.readFileSync(path.join(dir, "transcript.json"), "utf8"));

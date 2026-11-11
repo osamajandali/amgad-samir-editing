@@ -19,17 +19,53 @@ export function hfEnv() {
       .filter((v) => Number(v.replace(/^v/, "").split(".")[0]) >= 22)
       .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
     if (best) {
-      env.PATH = `${path.join(nvm, best, "bin")}:${env.PATH}`;
+      env.PATH = `${path.join(nvm, best, "bin")}${path.delimiter}${env.PATH}`;
       return env;
     }
   }
   throw new Error("HyperFrames needs Node.js 22 or newer. Install it (e.g. `nvm install 24`) and retry.");
 }
 
+// On Windows `npx` is a .cmd shim that spawnSync can't start without a shell (and a shell would
+// mangle Arabic/space-containing args), so run npm's npx-cli.js with the node it ships with.
+function npxCommand(env) {
+  if (process.platform !== "win32") return ["npx", []];
+  const dirs = (env.PATH || env.Path || "").split(path.delimiter);
+  for (const dir of [path.dirname(process.execPath), ...dirs]) {
+    const cli = path.join(dir, "node_modules/npm/bin/npx-cli.js");
+    if (dir && fs.existsSync(cli) && fs.existsSync(path.join(dir, "node.exe"))) return [path.join(dir, "node.exe"), [cli]];
+  }
+  throw new Error("Could not find npx (npm). Install Node.js 22+ and retry.");
+}
+
 export function hf(args, opts = {}) {
-  const r = spawnSync("npx", ["--yes", HF, ...args], { stdio: opts.capture ? "pipe" : "inherit", encoding: "utf8", env: hfEnv(), cwd: opts.cwd || ROOT });
+  const env = hfEnv();
+  const [cmd, pre] = npxCommand(env);
+  const r = spawnSync(cmd, [...pre, "--yes", HF, ...args], { stdio: opts.capture ? "pipe" : "inherit", encoding: "utf8", env, cwd: opts.cwd || ROOT });
+  if (r.error) throw new Error(`could not start hyperframes: ${r.error.message}`);
   if (r.status !== 0 && !opts.allowFail) throw new Error(`hyperframes ${args[0]} failed${r.stderr ? ": " + r.stderr.slice(-800) : ""}`);
   return r;
+}
+
+// Word-level Whisper transcript of `input` → <outDir>/transcript.json.
+// The Windows whisper.cpp build can't open non-ASCII paths (e.g. an Arabic folder name), so there it reads and
+// writes in an ASCII-named temp folder and the transcript is copied back.
+export function transcribe(input, outDir, { model = "large-v3", language = "ar" } = {}) {
+  const ascii = (p) => /^[\x20-\x7e]*$/.test(path.resolve(p));
+  if (process.platform !== "win32" || (ascii(input) && ascii(outDir))) {
+    return hf(["transcribe", input, "--engine", "whisper", "--model", model, "--language", language, "--dir", outDir]);
+  }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "amjad-whisper-"));
+  if (!ascii(tmp)) throw new Error(`Whisper needs an English-letters temp folder on Windows, got ${tmp} — set TEMP to e.g. C:\\Temp`);
+  try {
+    const tmpIn = path.join(tmp, "input" + path.extname(input));
+    fs.copyFileSync(input, tmpIn);
+    const r = hf(["transcribe", tmpIn, "--engine", "whisper", "--model", model, "--language", language, "--dir", tmp]);
+    fs.copyFileSync(path.join(tmp, "transcript.json"), path.join(outDir, "transcript.json"));
+    return r;
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 }
 
 export function run(cmd, args, opts = {}) {

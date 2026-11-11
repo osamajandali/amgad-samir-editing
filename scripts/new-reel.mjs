@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { ROOT, HF, hf, run, parseTime, probe, args, slugify } from "./lib/env.mjs";
+import { ROOT, HF, run, transcribe, parseTime, probe, args, slugify } from "./lib/env.mjs";
 import { autoChunk } from "./lib/captions.mjs";
 import { stringify } from "./lib/json.mjs";
 import { build } from "./build.mjs";
@@ -71,7 +71,7 @@ if (a.transcript) {
   console.log(`→ sliced ${words.length} words from ${a.transcript}`);
 } else if (a.transcribe !== false) {
   console.log(`→ transcribing (whisper ${a.model || "large-v3"}, Arabic)…`);
-  hf(["transcribe", srcOut, "--engine", "whisper", "--model", a.model || "large-v3", "--language", "ar", "--dir", reelDir]);
+  transcribe(srcOut, reelDir, { model: a.model || "large-v3" });
   words = JSON.parse(fs.readFileSync(trPath, "utf8"));
 }
 

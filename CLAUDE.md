@@ -77,7 +77,7 @@ node scripts/render.mjs reels/<slug>                       # final, named after 
 node scripts/render.mjs reels/<slug> --draft               # quick draft: "<name> (draft).mp4"
 ```
 
-Environment: macOS, `ffmpeg`/`ffprobe` from Homebrew, Node 20 default + Node 24 via nvm (`scripts/lib/env.mjs` picks Node ≥ 22 for the HyperFrames CLI automatically). HyperFrames is pinned to `hyperframes@0.8.174` in `scripts/lib/env.mjs`; bump it deliberately (`npx hyperframes@latest upgrade --check` style), then rebuild + check the test reel.
+Environment: macOS, `ffmpeg`/`ffprobe` from Homebrew, Node 20 default + Node 24 via nvm (`scripts/lib/env.mjs` picks Node ≥ 22 for the HyperFrames CLI automatically). **Windows also works**: Node 22+ from the installer (`winget install OpenJS.NodeJS.LTS`), ffmpeg via `winget install Gyan.FFmpeg`, transcription via a prebuilt `whisper-cli.exe` (whisper.cpp releases) on PATH or in `HYPERFRAMES_WHISPER_PATH` (it can't open non-ASCII paths, so `env.mjs` `transcribe()` runs it in an ASCII temp folder and copies `transcript.json` back). `env.mjs` runs npx through `node npx-cli.js` on Windows (spawnSync can't start `npx.cmd`). HyperFrames is pinned to `hyperframes@0.8.174` in `scripts/lib/env.mjs`; bump it deliberately (`npx hyperframes@latest upgrade --check` style), then rebuild + check the test reel.
 
 ## Known check findings (accepted, filtered by `scripts/check.mjs`)
 
